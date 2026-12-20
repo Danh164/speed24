@@ -1,6 +1,10 @@
 // One clock and one result per round. Position packets stay opaque to the
 // relay except for the car, distance, timestamp and finish bit.
-const validCode=s=>typeof s==='string'&&/^[A-HJ-NP-Z2-9]{12}$/.test(s)
+export const validCode=s=>typeof s==='string'&&/^[0-9]{6}$/.test(s)
+export function roomCode(){
+  const n=crypto.getRandomValues(new Uint32Array(1))[0]
+  return String(100000+n%900000)
+}
 const validKey=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s)
 const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
 const validCar=n=>index(n,8)
@@ -21,6 +25,7 @@ export class RaceRooms{
     if(!validCode(code)||!validKey(key))return {error:'request'}
     const closed={error:'closed'}
     let r=this.rooms.get(code)
+    if(op==='create'&&r&&r.keys[0]!==key)return {error:'taken'}
     if(op==='create'&&!r){
       if(this.rooms.size>=128)return {error:'full'}
       if(!validCar(car)||!index(setup?.sector,6)||!index(setup.sky,3)||!index(setup.weather,4))return {error:'request'}
@@ -50,9 +55,9 @@ export class RaceRooms{
       if(!r.start){this.rooms.delete(code);return closed}
       r.result??=podium(1-r.left,now-r.start,'left')
     }
-    if(r.left==null&&round===r.round&&r.keys.length===2){
+    if(r.left==null&&r.keys.length===2&&(!r.start||round===r.round)){
       if(op==='again'&&r.result)r.votes[seat]=true
-      if(op==='start'&&seat===0&&!r.start||r.votes.every(Boolean)){
+      if(!r.start||r.votes.every(Boolean)){
         r.round++
         r.start=now+4000
         r.result=null

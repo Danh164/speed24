@@ -1,6 +1,19 @@
 # SPEED 24 · Đua hai người
 
-Khi đang lái tự do, nhấn **Esc** hoặc nút tạm dừng rồi chọn **Race a friend**. Chọn **Race length** để thay đổi vạch xuất phát, từ chặng cuối 4 km đến toàn tuyến 24 km. Đích chung là Punta Stella.
+## Đua bằng mã phòng
+
+Cả hai mở cùng trang game và chọn **Race a friend** trên menu **Pause**. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng để mở lại menu.
+
+1. **Chủ phòng** chọn **Create room** rồi gửi mã 6 chữ số cho bạn.
+2. **Người chơi thứ hai** nhập hoặc dán mã vào ô **Join with code**. Khi đủ 6 số, cả hai xe tự vào vạch xuất phát và bắt đầu đếm ngược.
+
+Nếu muốn đổi xe, chọn **My vehicle** trước khi tạo phòng hoặc nhập mã. Chủ phòng có thể đổi cự ly ở **Race length** từ 4 đến 24 km. Đích chung là Punta Stella.
+
+Chủ phòng có thể dùng **Copy code** để sao chép mã. Người nhận cũng có thể quét QR hoặc mở liên kết mời rồi chọn **Join race** với mã đã điền sẵn. Mỗi phòng dành cho hai người. Chỉ gửi mã cho người bạn muốn đua cùng.
+
+Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết nối hai trình duyệt qua Internet. Không cần cài Node.js hay dùng chung Wi-Fi. Giữ trang game mở trong lúc chờ bạn. Nếu không kết nối được, kiểm tra cả hai có mở cùng phiên bản game và còn kết nối Internet.
+
+Trong cuộc đua, đồng hồ vẫn chạy khi một người mở menu. Để đua lại, cả hai cùng xác nhận.
 
 ## Một máy, một bàn phím
 
@@ -16,13 +29,8 @@ Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Ch
 
 Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Chọn **Race again** để đua lại.
 
-## Hai thiết bị cùng mạng Wi-Fi
+## Chơi qua mạng nội bộ khi không có Internet
 
-1. Trên máy tính có Node.js, mở Terminal tại thư mục chứa `index.html` và chạy `node race-server.mjs`. Giữ cửa sổ này mở.
-2. Mở địa chỉ mạng nội bộ mà Terminal in ra, ví dụ `http://192.168.1.10:8080`. Chọn **Race a friend → Wi-Fi room → Create room** sau khi chọn xe và cự ly.
-3. Người thứ hai quét mã QR trên màn hình chủ phòng, chọn xe và nhấn **Join race**. Cũng có thể mở cùng địa chỉ trên máy thứ hai, chọn **Wi-Fi room → Join with code** rồi nhập mã phòng.
-4. Khi thấy đủ hai xe, chủ phòng nhấn **Start race**. Mỗi người dùng phím hoặc các nút cảm ứng như khi chơi một mình.
+Trên một máy tính có Node.js, chạy `node race-server.mjs` trong thư mục chứa `index.html`. Cả hai thiết bị mở cùng địa chỉ Wi-Fi mà Terminal in ra, ví dụ `http://192.168.1.10:8080`, rồi tạo phòng và nhập mã như trên.
 
-Đồng hồ vẫn chạy khi một người mở menu. Máy chủ ghi nhận xe báo về đích trước. Rời phòng trong cuộc đua hoặc mất kết nối quá 15 giây sẽ bị xử thua. Để đua lại, cả hai cùng xác nhận.
-
-Dùng mạng nội bộ tin cậy. Nếu có nhiều địa chỉ, chọn địa chỉ Wi-Fi mà cả hai thiết bị cùng mở được. Địa chỉ `127.0.0.1` chỉ dùng trên máy chủ. Dừng máy chủ bằng **Ctrl+C** sau khi chơi.
+Phòng nội bộ chỉ dùng được trên cùng máy chủ. Địa chỉ `127.0.0.1` chỉ dùng trên máy chủ. Nhấn **Ctrl+C** trong Terminal để dừng máy chủ sau khi chơi.

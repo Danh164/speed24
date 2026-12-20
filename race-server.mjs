@@ -51,6 +51,6 @@ if(process.argv[1]&&resolve(process.argv[1])===file){
   server.listen(Number(process.env.PORT||8080),'0.0.0.0',()=>{
     console.log('SPEED 24 · Cùng Wi-Fi, mở một địa chỉ bên dưới trên cả hai máy.')
     for(const ip of [...addresses(),'127.0.0.1'])console.log('http://'+ip+':'+server.address().port)
-    console.log('Nhấn Esc → Race a friend → Wi-Fi room. Dừng máy chủ bằng Ctrl+C.')
+    console.log('Chọn Race a friend → Create room hoặc Join with code. Dừng máy chủ bằng Ctrl+C.')
   })
 }
