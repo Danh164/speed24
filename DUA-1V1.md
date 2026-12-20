@@ -55,8 +55,12 @@ Kết nối tay cầm, mở game rồi nhấn một nút để trình duyệt nh
 | Đổi góc nhìn | Y | △ |
 | Quan sát hai bên, nhìn sau | Cần phải | Cần phải |
 | Chuyển số thủ công | LB / RB | L1 / R1 |
-| Sửa xe | D-pad ↓ | D-pad ↓ |
+| Sửa xe | D-pad ↓ hoặc LB khi dùng số tự động | D-pad ↓ hoặc L1 khi dùng số tự động |
 | Tạm dừng | Menu | Options |
+
+Trong lúc lái, nhấn **D-pad ↓** để sửa xe ngay. Với số tự động, bạn cũng có thể nhấn **LB** trên Xbox hoặc **L1** trên PlayStation. Khi chuyển số thủ công, LB hoặc L1 vẫn dùng để giảm số.
+
+Bạn cũng có thể mở **Pause → Repair** sau khi xuất phát. Khi chia màn hình, chọn **Repair P1** hoặc **Repair P2** để sửa riêng từng xe. Sửa xong, nhấn ga để chạy tiếp.
 
 Khi chia màn hình, tay cầm thứ nhất điều khiển P1 và tay cầm thứ hai điều khiển P2. Nếu chỉ có một tay cầm, P2 dùng các phím mũi tên. Trình duyệt cần nhận tay cầm theo bố cục chuẩn. Có thể bật rung trong **Settings → Driving → Controller vibration** nếu thiết bị hỗ trợ.
 
