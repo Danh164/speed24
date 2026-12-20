@@ -15,7 +15,7 @@ Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết 
 
 Trong cuộc đua, đồng hồ vẫn chạy khi một người mở menu. Để đua lại, cả hai cùng xác nhận.
 
-## Một máy, một bàn phím
+## Chia màn hình trên cùng máy
 
 Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Chế độ này chạy ngay trên bản web tĩnh. Cả hai xe dùng số tự động.
 
@@ -23,7 +23,7 @@ Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Ch
 | --- | --- | --- |
 | Nhấn một lần để giữ ga | W | ↑ |
 | Ngắt ga, phanh hoặc lùi | S | ↓ |
-| Giữ để bốc đầu tới 60° trên mô tô | J | K |
+| Nhấn đúp để bật hoặc tắt bốc đầu | T hoặc W | K hoặc ↑ |
 | Rẽ | A, D | ←, → |
 | Drift khi rẽ | Q | Phím dấu phẩy |
 | Giữ nitro | E | Phím dấu chấm |
@@ -34,6 +34,31 @@ Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, n
 Cả ô tô và mô tô đều có thể bay qua dốc có mũi tên xanh. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Chọn **Race again** để đua lại.
+
+## Bốc đầu trên mô tô
+
+Khi đang chạy, nhấn cùng một nút hai lần trong 0,4 giây để bốc đầu tới 60°. Khi chơi một mình hoặc đua qua mạng, dùng **T**, **W** hoặc **↑**. Trên màn hình cảm ứng, chạm đúp ga hoặc chạm một lần vào nút hình mô tô. Nhấn đúp lần nữa để hạ bánh và giữ ga. Phanh, phanh tay hoặc drift cũng hạ bánh. Nhấn đúp T khi xe đang đứng yên sẽ chuẩn bị bốc đầu cho lần tăng ga tiếp theo.
+
+## Tay cầm
+
+Kết nối tay cầm, mở game rồi nhấn một nút để trình duyệt nhận thiết bị. Dùng cần trái hoặc D-pad để di chuyển trong menu, **A / ×** để chọn và **B / ○** để quay lại. Trong mục **Join with code**, dùng ↑ ↓ để đổi số, ← → để di chuyển và **A / ×** để xác nhận từng số. Xác nhận số cuối cùng để vào phòng.
+
+| Thao tác | Xbox | PlayStation |
+| --- | --- | --- |
+| Lái | Cần trái | Cần trái |
+| Nhấn một lần để giữ ga | RT | R2 |
+| Phanh hoặc lùi | LT | L2 |
+| Bật hoặc tắt bốc đầu | Nhấn đúp RT hoặc nhấn cần phải | Nhấn đúp R2 hoặc nhấn R3 |
+| Drift khi rẽ | X | □ |
+| Nitro | B | ○ |
+| Phanh tay | A | × |
+| Đổi góc nhìn | Y | △ |
+| Quan sát hai bên, nhìn sau | Cần phải | Cần phải |
+| Chuyển số thủ công | LB / RB | L1 / R1 |
+| Sửa xe | D-pad ↓ | D-pad ↓ |
+| Tạm dừng | Menu | Options |
+
+Khi chia màn hình, tay cầm thứ nhất điều khiển P1 và tay cầm thứ hai điều khiển P2. Nếu chỉ có một tay cầm, P2 dùng các phím mũi tên. Trình duyệt cần nhận tay cầm theo bố cục chuẩn. Có thể bật rung trong **Settings → Driving → Controller vibration** nếu thiết bị hỗ trợ.
 
 ## Chơi qua mạng nội bộ khi không có Internet
 
