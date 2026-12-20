@@ -21,11 +21,17 @@ Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Ch
 
 | Thao tác | P1 bên trái | P2 bên phải |
 | --- | --- | --- |
-| Ga, phanh hoặc lùi | W, S | ↑, ↓ |
+| Nhấn một lần để giữ ga | W | ↑ |
+| Ngắt ga, phanh hoặc lùi | S | ↓ |
+| Giữ để bốc đầu trên mô tô | J | K |
 | Rẽ | A, D | ←, → |
 | Drift khi rẽ | Q | Phím dấu phẩy |
 | Giữ nitro | E | Phím dấu chấm |
 | Sửa xe | R | Backspace |
+
+Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, nhấn tiến một lần nữa. Giữ phanh khi xe đã dừng để lùi. Tạm dừng hoặc sửa xe cũng ngắt giữ ga.
+
+Cả ô tô và mô tô đều có thể bay qua dốc có mũi tên xanh. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 13 điểm xuất phát.
 
 Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Chọn **Race again** để đua lại.
 
