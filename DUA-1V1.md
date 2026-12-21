@@ -16,7 +16,7 @@ Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết 
 
 Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng phân chia hai chiều, vạch trắng đứt phân chia các làn cùng chiều. Cả 52 bục nhảy đều rộng đúng một làn ngoài (khoảng 7,68 m), từ vạch trắng đứt đến vạch sát lề. Khi bật Cruise, xe ưu tiên làn trong và kiểm tra khoảng trống ở làn ngoài để vượt.
 
-Nhấn ngắn để chỉnh hướng, giữ phím để ôm cua. Xe trả lái nhanh khi thả hoặc đổi hướng. Từ 72 đến khoảng 155 km/h, lực đánh lái trái và phải tăng dần, tối đa thêm 11,5% so với bản trước. Mức tăng này áp dụng cho bàn phím, cảm ứng và tay cầm khi lái bình thường.
+Nhấn ngắn để chỉnh hướng. Giữ phím trái hoặc phải, đẩy cần lái hoặc kéo vô lăng cảm ứng gần hết hành trình để ôm cua gắt hơn. Thả hoặc đổi hướng để trả lái nhanh.
 
 Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
@@ -27,6 +27,21 @@ Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái ché
 3. Muốn tăng tốc mạnh hơn, giữ **Ctrl**, **B / ○** hoặc nút **Nitro** trong lúc xe đang bứt tốc. Khi hiện **Nitro combo**, xe dùng nitro trong bình. Thả nút để ngừng tiêu hao.
 
 Bạn có thể trả lái trước khi nhả drift khoảng 0,2 giây. Phanh, va chạm hoặc sửa xe sẽ hủy đà tăng tốc từ drift. Nếu đã bật tăng tốc trước khi lên dốc, xe sẽ giữ lực đẩy đến hết thời gian, kể cả khi đang bay. Xe không tích nộ trên dốc hoặc trên không.
+
+## Quay đầu 180° và xoay 360°
+
+Chọn đoạn đường trống, còn khoảng rộng bên phía muốn xoay. Nhấn ga một lần, giữ Drift và đánh hết lái về một bên trong khoảng 1,1 giây. Xe tự giảm tốc để xoay vòng hẹp. Nếu chỉ muốn lấy nộ, nhả Drift ngay khi hiện **Super ready**.
+
+| Thiết bị | Cách xoay |
+| --- | --- |
+| Bàn phím | Giữ **Shift** cùng **A / D** hoặc **← / →** |
+| Tay cầm | Giữ **X / □** và đẩy cần trái hết cỡ sang một bên |
+| Cảm ứng | Giữ **Drift** và kéo vô lăng hết cỡ hoặc giữ nút rẽ |
+| Chia màn hình | P1 giữ **Q** cùng **A / D**. P2 giữ **dấu phẩy** cùng **← / →** |
+
+Nhìn số độ màu vàng ở giữa màn hình và nhả cả Drift lẫn nút rẽ. Ở **180°**, xe chạy ngược về phía xuất phát, camera và minimap đổi theo hướng chạy. Ở **360°**, xe tiếp tục theo hướng cũ. Giữ lâu hơn để xoay thêm vòng. Khi còn ga và đã tích đủ nộ, xe sẽ bứt tốc lúc thoát vòng xoay.
+
+Phanh để ngắt ga và dừng xoay. Nhấn **R** để sửa xe và trở lại chiều đi tới đích. Các bục nhảy vẫn dùng theo chiều từ xuất phát tới đích.
 
 ## Chia màn hình trên cùng máy
 
