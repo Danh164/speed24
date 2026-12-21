@@ -65,11 +65,11 @@ Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Ch�
 
 Trong **Pause → Change car**, chọn một trong ba bản độ. Cả ba xe có lốp bản rộng, dàn pô đối xứng và màu lửa nitro riêng.
 
-| Xe | Kiểu dáng | Dàn pô | Lửa nitro |
-| --- | --- | --- | --- |
-| Yamaha XSR155 | Café racer, đèn tròn, viền đồng | 4 pô | Vàng cam |
-| Yamaha Exciter 155 | Dàn áo đua, cánh gió và đuôi vuốt cao | 6 pô | Xanh dương pha hồng |
-| VinFast VF Storm 6 | Thân carbon, đèn chữ V | 6 cụm pô đôi, 12 miệng | Xanh ngọc pha tím |
+| Xe | Tốc độ tối đa khi chưa bật nitro | Kiểu dáng | Dàn pô | Lửa nitro |
+| --- | --- | --- | --- | --- |
+| Yamaha XSR155 | 240 km/h | Café racer, đèn tròn, viền đồng | 4 pô | Vàng cam |
+| Yamaha Exciter 155 | 260 km/h | Dàn áo đua, cánh gió và đuôi vuốt cao | 6 pô | Xanh dương pha hồng |
+| VinFast VF Storm 6 | 360 km/h | Thân carbon, đèn chữ V | 6 cụm pô đôi, 12 miệng | Xanh ngọc pha tím |
 
 Nhấn **C** để đổi qua các góc nhìn. Góc bám đuôi cho thấy toàn bộ dàn pô khi bật nitro.
 
