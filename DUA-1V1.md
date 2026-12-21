@@ -6,7 +6,19 @@ Nhập tên người chơi (1–16 ký tự) rồi bấm **Vào game** hoặc **
 
 **Road race** và **Time trial** chạy chặng Lago di Sera dài 4,4 km. Kỷ lục và xe bóng của chặng này được tính riêng với đường cũ. Lái tự do và **Private drive** vẫn có đủ 24 km.
 
-Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Quệt lề hai bên không gây hư hỏng hoặc phạt giờ. Va chạm giữa các xe vẫn có thể gây hư hỏng.
+Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Mỗi lần quệt vào mép đường bên trái hoặc bên phải làm trầy thân xe khoảng 0,8–2% tùy lực va chạm. Tì sát lề không cộng dồn liên tục. Quệt lề chỉ làm mức hư hỏng thân xe tăng đến 20%, không làm hỏng động cơ, thủng lốp hay cộng giây phạt. Va chạm giữa các xe vẫn có thể gây hư hỏng nặng. Nhấn **R** để sửa xe.
+
+## Chọn phương tiện mới
+
+Trong **Pause → Change car**, chọn một trong 12 mẫu xe. Ba mẫu điện ở cuối danh sách có tốc độ tối đa trong game như sau khi chưa dùng nitro.
+
+| Số | Mẫu | Kiểu xe | Tốc độ |
+|---|---|---|---|
+| 10 | S24 Volt Deck | Ván trượt điện 4 bánh | 190 km/h |
+| 11 | S24 Pulse Kick | Scooter điện đứng | 215 km/h |
+| 12 | S24 Arc BMX | Xe đạp BMX trợ lực | 205 km/h |
+
+Các mẫu này dùng chung nút lái, drift, nitro và nhảy dốc. Mỗi mẫu có màu tia nitro riêng.
 
 ## Phòng đua từ 2 đến 6 người
 
@@ -35,7 +47,7 @@ Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng ph�
 
 Nhấn ngắn để chỉnh hướng. Giữ phím trái hoặc phải, đẩy cần lái hoặc kéo vô lăng cảm ứng gần hết hành trình để ôm cua gắt hơn. Thả hoặc đổi hướng để trả lái nhanh.
 
-Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
+Cả 12 phương tiện đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 ## Drift tích nộ và tăng tốc khi thoát cua
 

@@ -19,7 +19,7 @@ export function roomCode(){
 }
 const validKey=s=>typeof s==='string'&&/^[A-Za-z0-9_-]{43}$/.test(s)
 const index=(n,max)=>Number.isInteger(n)&&n>=0&&n<max
-const validCar=n=>index(n,9)
+const validCar=n=>index(n,12)
 export const grace=15000
 export function podium(winner,elapsed,reason='finish'){
   return {winner,elapsed:Math.max(0,Math.round(elapsed)),reason}
