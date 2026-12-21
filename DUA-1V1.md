@@ -61,6 +61,18 @@ Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, n
 
 Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Chọn **Race again** để đua lại.
 
+## Chọn mô tô
+
+Trong **Pause → Change car**, chọn một trong ba bản độ. Cả ba xe có lốp bản rộng, dàn pô đối xứng và màu lửa nitro riêng.
+
+| Xe | Kiểu dáng | Dàn pô | Lửa nitro |
+| --- | --- | --- | --- |
+| Yamaha XSR155 | Café racer, đèn tròn, viền đồng | 4 pô | Vàng cam |
+| Yamaha Exciter 155 | Dàn áo đua, cánh gió và đuôi vuốt cao | 6 pô | Xanh dương pha hồng |
+| VinFast VF Storm 6 | Thân carbon, đèn chữ V | 6 cụm pô đôi, 12 miệng | Xanh ngọc pha tím |
+
+Nhấn **C** để đổi qua các góc nhìn. Góc bám đuôi cho thấy toàn bộ dàn pô khi bật nitro.
+
 ## Bốc đầu trên mô tô
 
 Khi đang chạy, nhấn cùng một nút hai lần trong 0,4 giây để bốc đầu tới 60°. Khi chơi một mình hoặc đua qua mạng, dùng **T**, **W** hoặc **↑**. Trên màn hình cảm ứng, chạm đúp ga hoặc chạm một lần vào nút hình mô tô. Nhấn đúp lần nữa để hạ bánh và giữ ga. Phanh, phanh tay hoặc drift cũng hạ bánh. Nhấn đúp T khi xe đang đứng yên sẽ chuẩn bị bốc đầu cho lần tăng ga tiếp theo.
