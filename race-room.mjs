@@ -1,5 +1,16 @@
 // One clock and one result per round, shared by WebRTC and the LAN relay.
 export const MAX_PLAYERS=6
+// Metres on the same road for the simulation and both room transports.
+export const STAGE=4000
+// Finish markers sit clear of bridge decks, tunnels and jump landings.
+export const sprints=[2200,1800,2600,2500,2400,1500]
+export const SPRINT=sprints[0]
+export const raceEnd=sector=>sector*STAGE+sprints[sector]
+export function driverName(value){
+  if(typeof value!=='string')return ''
+  const name=value.normalize('NFC').trim().replace(/\s+/gu,' ')
+  return /^[\p{L}\p{N}][\p{L}\p{M}\p{N} ._-]{0,15}$/u.test(name)?name:''
+}
 export const validCode=s=>typeof s==='string'&&/^[0-9]{6}$/.test(s)
 export function roomCode(){
   const n=crypto.getRandomValues(new Uint32Array(1))[0]
@@ -12,7 +23,7 @@ export const grace=15000
 export function podium(winner,elapsed,reason='finish'){
   return {winner,elapsed:Math.max(0,Math.round(elapsed)),reason}
 }
-const driver=(key,car,seen)=>({key,car,seen,active:true,vote:false,d:0})
+const driver=(key,car,seen,name)=>({key,car,seen,name:driverName(name),active:true,vote:false,d:0})
 function begin(room,now){
   room.round++
   room.start=now+4000
@@ -32,7 +43,7 @@ function saveFrame(r,seat,{frame,contacts},now){
   try{data=JSON.parse(frame)}catch{return}
   if(!Array.isArray(data)||data.length!==27||data[0]!==2||data[2]!==p.car||
      !Number.isSafeInteger(data[1])||Math.abs(data[1]-now)>=8000||
-     !Number.isFinite(data[7])||data[7]<0||data[7]>24000||!index(data[20],32))return
+     !Number.isFinite(data[7])||data[7]<0||data[7]>raceEnd(r.setup.sector)||!index(data[20],32))return
   p.frame=frame
   p.d=data[7]
   // Each seat acknowledges its own collisions. Never broadcast another
@@ -42,7 +53,7 @@ function saveFrame(r,seat,{frame,contacts},now){
     const hits=entry[1]
     return Array.isArray(hits)&&hits.length<=5&&hits.every(h=>Array.isArray(h)&&h.length===17&&h.every(Number.isFinite))?entry:null
   }):null
-  if(now>=r.start&&p.d===24000&&(data[20]&4))finish(r,seat,now)
+  if(now>=r.start&&p.d===raceEnd(r.setup.sector)&&(data[20]&4))finish(r,seat,now)
 }
 export class RaceRooms{
   rooms=new Map()
@@ -62,9 +73,9 @@ export class RaceRooms{
       if(this.rooms.size>=128)return {error:'full'}
       // Older lobby clients only support head-to-head races.
       const capacity=setup?.capacity??2
-      if(!validCar(car)||!index(setup?.sector,6)||!index(setup.sky,3)||!index(setup.weather,4)||
+      if(!validCar(car)||!index(setup?.sector,sprints.length)||!index(setup.sky,3)||!index(setup.weather,4)||
          !index(capacity,MAX_PLAYERS+1)||capacity<2)return {error:'request'}
-      r={players:[driver(key,car,now)],setup:{sector:setup.sector,sky:setup.sky,weather:setup.weather,motion:2,capacity},
+      r={players:[driver(key,car,now,msg.name)],setup:{sector:setup.sector,sky:setup.sky,weather:setup.weather,motion:2,capacity},
          start:0,round:0,expires:now+900000}
       this.rooms.set(code,r)
     }
@@ -79,7 +90,7 @@ export class RaceRooms{
     const players=r.players
     let seat=players.findIndex(p=>p.key===key)
     if(op==='join'&&seat<0&&!r.start&&players.length<r.setup.capacity&&validCar(car)){
-      seat=players.push(driver(key,car,now))-1
+      seat=players.push(driver(key,car,now,msg.name))-1
     }
     const remaining=players.filter(p=>p.active)
     if(!remaining.length){this.rooms.delete(code);return closed}
@@ -94,7 +105,7 @@ export class RaceRooms{
       if(remaining.length>1&&remaining.every(p=>p.vote))begin(r,now)
       else if(!r.result&&op==='sync')saveFrame(r,seat,msg,now)
     }
-    const row={now,seat,setup:{...r.setup},cars:players.map(p=>p.car),start:r.start,round:r.round,expires:r.expires,
+    const row={now,seat,setup:{...r.setup},cars:players.map(p=>p.car),names:players.map(p=>p.name),start:r.start,round:r.round,expires:r.expires,
       active:players.map(p=>p.active),result:r.result,order:r.order,votes:players.map(p=>p.vote),
       closed:!!r.start&&remaining.length===1}
     if(r.start){

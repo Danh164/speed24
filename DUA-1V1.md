@@ -1,14 +1,22 @@
 # SPEED 24 · Đua cùng bạn bè
 
+## Vào game và chọn chặng
+
+Nhập tên người chơi (1–16 ký tự) rồi bấm **Vào game** hoặc **Enter**. Game nhớ tên trên trình duyệt để bạn xác nhận hoặc đổi tên khi mở lại. Tên hiện trong phòng và bảng kết quả. Khi chia màn hình, người chơi thứ hai là P2.
+
+**Road race** và **Time trial** chạy chặng Lago di Sera dài 2,2 km. Kỷ lục và xe bóng của chặng này được tính riêng với đường cũ. Lái tự do và **Private drive** vẫn có đủ 24 km.
+
+Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Quệt lề hai bên không gây hư hỏng hoặc phạt giờ. Va chạm giữa các xe vẫn có thể gây hư hỏng.
+
 ## Phòng đua từ 2 đến 6 người
 
 Mọi người mở cùng phiên bản game và chọn **Pause → Race friends**. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng. Chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
 
-1. Chủ phòng đặt **Room size** từ 2 đến 6 người, tính cả chủ phòng. Mặc định là 6. Mục **Race length** cho phép chọn cự ly từ 4 đến 24 km.
+1. Chủ phòng đặt **Room size** từ 2 đến 6 người, tính cả chủ phòng. Mặc định là 6. Mục **Track** có 6 chặng từ 1,5 đến 2,6 km, mặc định là Costa d’Oro dài 1,5 km.
 2. Chọn **Create room** rồi **Copy code** để gửi mã 6 chữ số cho bạn bè. Mọi người nhập hoặc dán mã vào **Join with code** để vào phòng. Bạn cũng có thể gửi **Copy invite link** hoặc cho bạn bè quét QR rồi chọn **Join race**.
 3. Khi có ít nhất 2 người, chủ phòng có thể bấm **Start race**. Phòng đủ người sẽ tự đếm ngược 4 giây. Nếu muốn đua tay đôi ngay khi bạn vào, chọn **Room size → 2 drivers** trước khi tạo phòng.
 4. Sau khi bắt đầu đếm ngược, phòng ngừng nhận người mới. Vị trí trong đoàn đua hiển thị ở góc trên bên trái. Mở menu tạm dừng vẫn tính giờ.
-5. Xe đầu tiên tới Punta Stella thắng. Các xe còn lại được xếp theo quãng đường đã đi. Bấm **Race again** để đề nghị đua lại. Vòng mới bắt đầu khi tất cả người còn trong phòng đồng ý.
+5. Xe đầu tiên qua vạch đích của chặng đã chọn thắng. Các xe còn lại được xếp theo quãng đường đã đi. Bấm **Race again** để đề nghị đua lại. Vòng mới bắt đầu khi tất cả người còn trong phòng đồng ý.
 
 Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết nối trình duyệt của từng người với chủ phòng. Chủ phòng cần giữ trang game mở suốt cuộc đua. Nếu chủ phòng thoát trên bản web, phòng sẽ đóng. Khi một khách rời đi, các tay đua còn lại vẫn có thể tiếp tục. Chỉ gửi mã phòng cho người bạn muốn mời.
 
@@ -26,7 +34,7 @@ Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái ché
 2. Khi xe trượt ngang, bình nitro nạp nhanh hơn và thanh drift xuất hiện. Nhả Drift khi thấy **Mini ready** để bứt tốc trong 0,65 giây hoặc chờ **Super ready** để bứt tốc mạnh hơn trong 1,1 giây. Thả lái cùng lúc để xe tự lấy lại hướng theo đường. Bạn vẫn có thể đánh lái để chỉnh hướng. Xe cần còn ga. Cả hai mức đều dùng được khi bình nitro đã đầy và không tiêu hao nitro.
 3. Muốn tăng tốc mạnh hơn, giữ **Ctrl**, **B / ○** hoặc nút **Nitro** trong lúc xe đang bứt tốc. Khi hiện **Nitro combo**, xe dùng nitro trong bình. Thả nút để ngừng tiêu hao.
 
-Bạn có thể trả lái trước khi nhả drift khoảng 0,2 giây. Phanh, va chạm hoặc sửa xe sẽ hủy đà tăng tốc từ drift. Nếu đã bật tăng tốc trước khi lên dốc, xe sẽ giữ lực đẩy đến hết thời gian, kể cả khi đang bay. Xe không tích nộ trên dốc hoặc trên không.
+Bạn có thể trả lái trước khi nhả drift khoảng 0,2 giây. Phanh, đâm xe khác hoặc sửa xe sẽ hủy đà tăng tốc từ drift. Nếu đã bật tăng tốc trước khi lên dốc, xe sẽ giữ lực đẩy đến hết thời gian, kể cả khi đang bay. Xe không tích nộ trên dốc hoặc trên không.
 
 ## Quay đầu 180° và xoay 360°
 
