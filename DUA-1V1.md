@@ -14,9 +14,11 @@ Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết 
 
 ## Lái xe và lên dốc
 
-Nhấn ngắn để chỉnh hướng, giữ phím để ôm cua. Xe trả lái nhanh khi thả hoặc đổi hướng. Lúc chạy nhanh, những thao tác nhẹ trên cần analog và thanh cảm ứng sẽ bẻ lái ít hơn.
+Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng phân chia hai chiều, vạch trắng đứt phân chia các làn cùng chiều. Dốc bay nằm ở làn ngoài. Khi bật Cruise, xe ưu tiên làn trong và kiểm tra khoảng trống ở làn ngoài để vượt.
 
-Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi giữa đường để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
+Nhấn ngắn để chỉnh hướng, giữ phím để ôm cua. Xe trả lái nhanh khi thả hoặc đổi hướng. Từ 72 đến khoảng 155 km/h, lực đánh lái trái và phải tăng dần, tối đa thêm 11,5% so với bản trước. Mức tăng này áp dụng cho bàn phím, cảm ứng và tay cầm khi lái bình thường.
+
+Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 ## Chia màn hình trên cùng máy
 
