@@ -14,11 +14,19 @@ Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết 
 
 ## Lái xe và lên dốc
 
-Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng phân chia hai chiều, vạch trắng đứt phân chia các làn cùng chiều. Dốc bay nằm ở làn ngoài. Khi bật Cruise, xe ưu tiên làn trong và kiểm tra khoảng trống ở làn ngoài để vượt.
+Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng phân chia hai chiều, vạch trắng đứt phân chia các làn cùng chiều. Cả 52 bục nhảy đều rộng đúng một làn ngoài (khoảng 7,68 m), từ vạch trắng đứt đến vạch sát lề. Khi bật Cruise, xe ưu tiên làn trong và kiểm tra khoảng trống ở làn ngoài để vượt.
 
 Nhấn ngắn để chỉnh hướng, giữ phím để ôm cua. Xe trả lái nhanh khi thả hoặc đổi hướng. Từ 72 đến khoảng 155 km/h, lực đánh lái trái và phải tăng dần, tối đa thêm 11,5% so với bản trước. Mức tăng này áp dụng cho bàn phím, cảm ứng và tay cầm khi lái bình thường.
 
 Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
+
+## Drift tích nộ và tăng tốc khi thoát cua
+
+1. Nhấn ga một lần để xe tự tăng tốc. Từ khoảng 29 km/h, đánh lái và giữ **Shift** để drift. Trên tay cầm, giữ **X / □**. Trên điện thoại, giữ **Drift** trong lúc rẽ.
+2. Khi xe trượt ngang, bình nitro nạp nhanh hơn và thanh drift xuất hiện. Nhả nút drift khi thấy **Mini ready** để tăng tốc trong 0,65 giây hoặc chờ **Super ready** để tăng tốc trong 1,1 giây. Xe cần còn ga. Cả hai mức đều dùng được khi bình nitro đã đầy và không tiêu hao nitro.
+3. Muốn tăng tốc mạnh hơn, giữ **Ctrl**, **B / ○** hoặc nút **Nitro** trong lúc xe đang bứt tốc. Khi hiện **Nitro combo**, xe dùng nitro trong bình. Thả nút để ngừng tiêu hao.
+
+Bạn có thể trả lái trước khi nhả drift khoảng 0,2 giây. Phanh, va chạm hoặc sửa xe sẽ hủy đà tăng tốc từ drift. Nếu đã bật tăng tốc trước khi lên dốc, xe sẽ giữ lực đẩy đến hết thời gian, kể cả khi đang bay. Xe không tích nộ trên dốc hoặc trên không.
 
 ## Chia màn hình trên cùng máy
 
