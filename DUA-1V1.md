@@ -22,22 +22,22 @@ Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái ché
 
 ## Drift tích nộ và tăng tốc khi thoát cua
 
-1. Nhấn ga một lần để xe tự tăng tốc. Từ khoảng 29 km/h, đánh lái và giữ **Shift** để drift. Trên tay cầm, giữ **X / □**. Trên điện thoại, giữ **Drift** trong lúc rẽ.
-2. Khi xe trượt ngang, bình nitro nạp nhanh hơn và thanh drift xuất hiện. Nhả nút drift khi thấy **Mini ready** để tăng tốc trong 0,65 giây hoặc chờ **Super ready** để tăng tốc trong 1,1 giây. Xe cần còn ga. Cả hai mức đều dùng được khi bình nitro đã đầy và không tiêu hao nitro.
+1. Nhấn ga một lần để xe tự tăng tốc. Từ khoảng 29 km/h, đánh lái và giữ **Shift** một lần để drift. Bạn có thể giữ qua cua dài mà xe vẫn giữ đà, kể cả khi đánh hết lái. Trên tay cầm, giữ **X / □**. Trên điện thoại, giữ **Drift** trong lúc rẽ.
+2. Khi xe trượt ngang, bình nitro nạp nhanh hơn và thanh drift xuất hiện. Nhả Drift khi thấy **Mini ready** để bứt tốc trong 0,65 giây hoặc chờ **Super ready** để bứt tốc mạnh hơn trong 1,1 giây. Thả lái cùng lúc để xe tự lấy lại hướng theo đường. Bạn vẫn có thể đánh lái để chỉnh hướng. Xe cần còn ga. Cả hai mức đều dùng được khi bình nitro đã đầy và không tiêu hao nitro.
 3. Muốn tăng tốc mạnh hơn, giữ **Ctrl**, **B / ○** hoặc nút **Nitro** trong lúc xe đang bứt tốc. Khi hiện **Nitro combo**, xe dùng nitro trong bình. Thả nút để ngừng tiêu hao.
 
 Bạn có thể trả lái trước khi nhả drift khoảng 0,2 giây. Phanh, va chạm hoặc sửa xe sẽ hủy đà tăng tốc từ drift. Nếu đã bật tăng tốc trước khi lên dốc, xe sẽ giữ lực đẩy đến hết thời gian, kể cả khi đang bay. Xe không tích nộ trên dốc hoặc trên không.
 
 ## Quay đầu 180° và xoay 360°
 
-Chọn đoạn đường trống, còn khoảng rộng bên phía muốn xoay. Nhấn ga một lần, giữ Drift và đánh hết lái về một bên trong khoảng 1,1 giây. Xe tự giảm tốc để xoay vòng hẹp. Nếu chỉ muốn lấy nộ, nhả Drift ngay khi hiện **Super ready**.
+Chọn đoạn đường trống, còn khoảng rộng bên phía muốn xoay. Khi đang có ga, **nhấn cùng nút Drift hai lần trong 0,4 giây**. Giữ lần thứ hai và đánh hết lái về một bên khoảng 1,1 giây. Xe sẽ giảm tốc để xoay vòng hẹp. Bảng dưới ghi nút Drift cho từng thiết bị.
 
-| Thiết bị | Cách xoay |
-| --- | --- |
-| Bàn phím | Giữ **Shift** cùng **A / D** hoặc **← / →** |
-| Tay cầm | Giữ **X / □** và đẩy cần trái hết cỡ sang một bên |
-| Cảm ứng | Giữ **Drift** và kéo vô lăng hết cỡ hoặc giữ nút rẽ |
-| Chia màn hình | P1 giữ **Q** cùng **A / D**. P2 giữ **dấu phẩy** cùng **← / →** |
+| Thiết bị | Nhấn đúp và giữ lần hai | Đánh hết lái |
+| --- | --- | --- |
+| Bàn phím | **Shift** | **A / D** hoặc **← / →** |
+| Tay cầm | **X / □** | Đẩy cần trái hết cỡ về một bên |
+| Cảm ứng | **Drift** | Kéo vô lăng hết cỡ hoặc giữ nút rẽ |
+| Chia màn hình | P1 dùng **Q**, P2 dùng **dấu phẩy** | P1 dùng **A / D**, P2 dùng **← / →** |
 
 Nhìn số độ màu vàng ở giữa màn hình và nhả cả Drift lẫn nút rẽ. Ở **180°**, xe chạy ngược về phía xuất phát, camera và minimap đổi theo hướng chạy. Ở **360°**, xe tiếp tục theo hướng cũ. Giữ lâu hơn để xoay thêm vòng. Khi còn ga và đã tích đủ nộ, xe sẽ bứt tốc lúc thoát vòng xoay.
 
