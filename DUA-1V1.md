@@ -6,7 +6,7 @@ Nhập tên người chơi (1–16 ký tự) rồi bấm **Vào game** hoặc **
 
 **Road race** và **Time trial** chạy chặng Lago di Sera dài 4,4 km. Kỷ lục và xe bóng của chặng này được tính riêng với đường cũ. Lái tự do và **Private drive** vẫn có đủ 24 km.
 
-Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Mỗi lần quệt vào mép đường bên trái hoặc bên phải làm trầy thân xe khoảng 0,8–2% tùy lực va chạm. Tì sát lề không cộng dồn liên tục. Quệt lề chỉ làm mức hư hỏng thân xe tăng đến 20%, không làm hỏng động cơ, thủng lốp hay cộng giây phạt. Va chạm giữa các xe vẫn có thể gây hư hỏng nặng. Nhấn **R** để sửa xe.
+Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Khi chạm tường, xe không tự bẻ lái về giữa đường. Đánh lái sang phía ngược lại để thoát tường. Mỗi lần quệt vào mép đường bên trái hoặc bên phải làm trầy thân xe khoảng 0,8–2% tùy lực va chạm. Tì sát lề không cộng dồn liên tục. Quệt lề chỉ làm mức hư hỏng thân xe tăng đến 20%, không làm hỏng động cơ, thủng lốp hay cộng giây phạt. Va chạm giữa các xe vẫn có thể gây hư hỏng nặng. Nhấn **R** để sửa xe.
 
 ## Chọn phương tiện mới
 
@@ -86,7 +86,7 @@ Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Ch
 | Giữ nitro | E | Phím dấu chấm |
 | Sửa xe | R | Backspace |
 
-Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, nhấn tiến một lần nữa. Giữ phanh khi xe đã dừng để lùi. Tạm dừng hoặc sửa xe cũng ngắt giữ ga.
+Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, nhấn tiến một lần nữa. Giữ phanh khi xe đã dừng để lùi. Tạm dừng sẽ ngắt giữ ga. Khi nhấn sửa xe, xe tự giữ ga trở lại.
 
 Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Chọn **Race again** để đua lại.
 
@@ -127,7 +127,7 @@ Kết nối tay cầm, mở game rồi nhấn một nút để trình duyệt nh
 
 Trong lúc lái, nhấn **D-pad ↓** để sửa xe ngay. Với số tự động, bạn cũng có thể nhấn **LB** trên Xbox hoặc **L1** trên PlayStation. Khi chuyển số thủ công, LB hoặc L1 vẫn dùng để giảm số.
 
-Bạn cũng có thể mở **Pause → Repair** sau khi xuất phát. Khi chia màn hình, chọn **Repair P1** hoặc **Repair P2** để sửa riêng từng xe. Sửa xong, nhấn ga để chạy tiếp.
+Bạn cũng có thể mở **Pause → Repair** sau khi xuất phát. Khi chia màn hình, chọn **Repair P1** hoặc **Repair P2** để sửa riêng từng xe. Sau khi bạn nhấn **Repair**, xe tự chạy tới. Nhấn phanh để ngắt giữ ga. Nếu bạn đang giữ phanh khi sửa, xe sẽ chờ bạn nhấn ga. Nếu xe tự hồi phục sau va chạm nặng, hãy nhấn ga để chạy tiếp.
 
 Khi chia màn hình, tay cầm thứ nhất điều khiển P1 và tay cầm thứ hai điều khiển P2. Nếu chỉ có một tay cầm, P2 dùng các phím mũi tên. Trình duyệt cần nhận tay cầm theo bố cục chuẩn. Có thể bật rung trong **Settings → Driving → Controller vibration** nếu thiết bị hỗ trợ.
 
