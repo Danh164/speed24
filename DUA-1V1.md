@@ -6,7 +6,11 @@ Nhập tên người chơi (1–16 ký tự) rồi bấm **Vào game** hoặc **
 
 **Road race** và **Time trial** chạy chặng Lago di Sera dài 4,4 km. Kỷ lục và xe bóng của chặng này được tính riêng với đường cũ. Lái tự do và **Private drive** vẫn có đủ 24 km.
 
-Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Khi chạm tường, xe không tự bẻ lái về giữa đường. Đánh lái sang phía ngược lại để thoát tường. Mỗi lần quệt vào mép đường bên trái hoặc bên phải làm trầy thân xe khoảng 0,8–2% tùy lực va chạm. Tì sát lề không cộng dồn liên tục. Quệt lề chỉ làm mức hư hỏng thân xe tăng đến 20%, không làm hỏng động cơ, thủng lốp hay cộng giây phạt. Va chạm giữa các xe vẫn có thể gây hư hỏng nặng. Nhấn **R** để sửa xe.
+Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Khi chạm tường, xe không tự bẻ lái về giữa đường. Đánh lái sang phía ngược lại để thoát tường.
+
+Mỗi lần quệt vào tường trái hoặc phải, kể cả khi drift hay xoay 360°, xe bị hư hỏng thân vỏ thêm 0,8–2 điểm phần trăm tùy lực va chạm. Tì sát tường chỉ tính một lần. Rời tường rồi va lại sẽ tính thêm, kể cả khi thân xe đã hỏng trên 20%. Quệt tường không làm hỏng động cơ, thủng lốp hay cộng giây phạt.
+
+Xem mức hư hỏng ở **Body damage**. Nhấn **R** hoặc chạm vào cảnh báo để sửa xe và tự chạy tiếp. Cảnh báo nghiêm trọng hơn như thủng lốp sẽ được ưu tiên hiển thị.
 
 ## Chọn phương tiện mới
 
