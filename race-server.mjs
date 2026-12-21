@@ -27,7 +27,7 @@ export function raceServer(root=dirname(file)){
         let body=''
         for await(const chunk of req){
           body+=chunk
-          if(body.length>4096)return send(413,'text/plain','Too large')
+          if(body.length>12288)return send(413,'text/plain','Too large')
         }
         const row=rooms.handle(JSON.parse(body))
         return send(200,'application/json',JSON.stringify(row))
@@ -49,8 +49,8 @@ export function raceServer(root=dirname(file)){
 if(process.argv[1]&&resolve(process.argv[1])===file){
   const server=raceServer(process.argv[2]?resolve(process.argv[2]):dirname(file))
   server.listen(Number(process.env.PORT||8080),'0.0.0.0',()=>{
-    console.log('SPEED 24 · Cùng Wi-Fi, mở một địa chỉ bên dưới trên cả hai máy.')
+    console.log('SPEED 24 · Cùng Wi-Fi, mở một địa chỉ bên dưới trên các máy.')
     for(const ip of [...addresses(),'127.0.0.1'])console.log('http://'+ip+':'+server.address().port)
-    console.log('Chọn Race a friend → Create room hoặc Join with code. Dừng máy chủ bằng Ctrl+C.')
+    console.log('Chọn Race friends → Create room hoặc Join with code. Dừng máy chủ bằng Ctrl+C.')
   })
 }

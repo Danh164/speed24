@@ -1,19 +1,22 @@
-# SPEED 24 · Đua hai người
+# SPEED 24 · Đua cùng bạn bè
 
-## Đua bằng mã phòng
+## Phòng đua từ 2 đến 6 người
 
-Cả hai mở cùng trang game và chọn **Race a friend** trên menu **Pause**. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng để mở lại menu.
+Mọi người mở cùng phiên bản game và chọn **Pause → Race friends**. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng. Chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
 
-1. **Chủ phòng** chọn **Create room** rồi gửi mã 6 chữ số cho bạn.
-2. **Người chơi thứ hai** nhập hoặc dán mã vào ô **Join with code**. Khi đủ 6 số, cả hai xe tự vào vạch xuất phát và bắt đầu đếm ngược.
+1. Chủ phòng đặt **Room size** từ 2 đến 6 người, tính cả chủ phòng. Mặc định là 6. Mục **Race length** cho phép chọn cự ly từ 4 đến 24 km.
+2. Chọn **Create room** rồi **Copy code** để gửi mã 6 chữ số cho bạn bè. Mọi người nhập hoặc dán mã vào **Join with code** để vào phòng. Bạn cũng có thể gửi **Copy invite link** hoặc cho bạn bè quét QR rồi chọn **Join race**.
+3. Khi có ít nhất 2 người, chủ phòng có thể bấm **Start race**. Phòng đủ người sẽ tự đếm ngược 4 giây. Nếu muốn đua tay đôi ngay khi bạn vào, chọn **Room size → 2 drivers** trước khi tạo phòng.
+4. Sau khi bắt đầu đếm ngược, phòng ngừng nhận người mới. Vị trí trong đoàn đua hiển thị ở góc trên bên trái. Mở menu tạm dừng vẫn tính giờ.
+5. Xe đầu tiên tới Punta Stella thắng. Các xe còn lại được xếp theo quãng đường đã đi. Bấm **Race again** để đề nghị đua lại. Vòng mới bắt đầu khi tất cả người còn trong phòng đồng ý.
 
-Nếu muốn đổi xe, chọn **My vehicle** trước khi tạo phòng hoặc nhập mã. Chủ phòng có thể đổi cự ly ở **Race length** từ 4 đến 24 km. Đích chung là Punta Stella.
+Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết nối trình duyệt của từng người với chủ phòng. Chủ phòng cần giữ trang game mở suốt cuộc đua. Nếu chủ phòng thoát trên bản web, phòng sẽ đóng. Khi một khách rời đi, các tay đua còn lại vẫn có thể tiếp tục. Chỉ gửi mã phòng cho người bạn muốn mời.
 
-Chủ phòng có thể dùng **Copy code** để sao chép mã. Người nhận cũng có thể quét QR hoặc mở liên kết mời rồi chọn **Join race** với mã đã điền sẵn. Mỗi phòng dành cho hai người. Chỉ gửi mã cho người bạn muốn đua cùng.
+## Lái xe và lên dốc
 
-Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết nối hai trình duyệt qua Internet. Không cần cài Node.js hay dùng chung Wi-Fi. Giữ trang game mở trong lúc chờ bạn. Nếu không kết nối được, kiểm tra cả hai có mở cùng phiên bản game và còn kết nối Internet.
+Nhấn ngắn để chỉnh hướng, giữ phím để ôm cua. Xe trả lái nhanh khi thả hoặc đổi hướng. Lúc chạy nhanh, những thao tác nhẹ trên cần analog và thanh cảm ứng sẽ bẻ lái ít hơn.
 
-Trong cuộc đua, đồng hồ vẫn chạy khi một người mở menu. Để đua lại, cả hai cùng xác nhận.
+Cả 9 xe đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi giữa đường để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 ## Chia màn hình trên cùng máy
 
@@ -30,8 +33,6 @@ Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Ch
 | Sửa xe | R | Backspace |
 
 Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, nhấn tiến một lần nữa. Giữ phanh khi xe đã dừng để lùi. Tạm dừng hoặc sửa xe cũng ngắt giữ ga.
-
-Cả ô tô và mô tô đều có thể bay qua dốc có mũi tên xanh. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Chọn **Race again** để đua lại.
 
@@ -66,6 +67,6 @@ Khi chia màn hình, tay cầm thứ nhất điều khiển P1 và tay cầm th�
 
 ## Chơi qua mạng nội bộ khi không có Internet
 
-Trên một máy tính có Node.js, chạy `node race-server.mjs` trong thư mục chứa `index.html`. Cả hai thiết bị mở cùng địa chỉ Wi-Fi mà Terminal in ra, ví dụ `http://192.168.1.10:8080`, rồi tạo phòng và nhập mã như trên.
+Trên một máy tính có Node.js, chạy `node race-server.mjs` trong thư mục chứa `index.html`. Tất cả thiết bị mở cùng địa chỉ Wi-Fi mà Terminal in ra, ví dụ `http://192.168.1.10:8080`, rồi tạo phòng và nhập mã như trên.
 
 Phòng nội bộ chỉ dùng được trên cùng máy chủ. Địa chỉ `127.0.0.1` chỉ dùng trên máy chủ. Nhấn **Ctrl+C** trong Terminal để dừng máy chủ sau khi chơi.
