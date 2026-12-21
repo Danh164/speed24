@@ -2,8 +2,9 @@
 export const MAX_PLAYERS=6
 // Metres on the same road for the simulation and both room transports.
 export const STAGE=4000
-// Finish markers sit clear of bridge decks, tunnels and jump landings.
-export const sprints=[2200,1800,2600,2500,2400,1500]
+// Race lengths in metres from the six scenic starts. A race can span
+// multiple road sections but has a single timing gate at its finish.
+export const sprints=[4400,3600,5200,5000,4800,3000]
 export const SPRINT=sprints[0]
 export const raceEnd=sector=>sector*STAGE+sprints[sector]
 export function driverName(value){
