@@ -31,7 +31,7 @@ Bảng dưới ghi tốc độ tối đa của sáu mẫu cuối danh sách khi 
 
 Các mẫu này dùng chung nút lái, drift, nitro và nhảy dốc. Mỗi mẫu có màu tia nitro riêng.
 
-Thử góc nhìn người lái trên F1 Apex 24 để thấy buồng lái mở và khung bảo vệ phía trước.
+Trên F1 Apex 24, nhấn **C** khi đang lái để chuyển đến góc **Cockpit**. Góc này ẩn khung bảo vệ để bạn nhìn rõ đường qua hai bánh trước. Các góc nhìn bên ngoài vẫn hiển thị đầy đủ khung và mũ của tay đua.
 
 ## Va chạm mạnh
 
