@@ -4,7 +4,9 @@
 
 Nhập tên người chơi (1–16 ký tự) rồi bấm **Vào game** hoặc **Enter**. Game nhớ tên trên trình duyệt để bạn xác nhận hoặc đổi tên khi mở lại. Tên hiện trong phòng và bảng kết quả. Khi chia màn hình, người chơi thứ hai là P2.
 
-**Road race** và **Time trial** chạy chặng Lago di Sera dài 4,4 km. Kỷ lục và xe bóng của chặng này được tính riêng với đường cũ. Lái tự do và **Private drive** vẫn có đủ 24 km.
+Ở màn hình chính, kéo trên xe để xoay góc nhìn, cuộn hoặc chụm hai ngón để thu phóng. Nhấn **C** hoặc chạm nút cạnh tên xe để xem phía trước và phía sau. Chọn **Lái tự do** hoặc nhấn **W** để xuất phát. Nếu đã lưu vị trí trên đường, chọn **Chạy tiếp** để trở lại đó.
+
+**Đua với máy** (Road race) và **Đua tính giờ** (Time trial) chạy chặng Lago di Sera dài 4,4 km. Kỷ lục và xe bóng của chặng này được tính riêng với đường cũ. **Lái tự do** và **Phòng riêng** (Private drive) vẫn có đủ 24 km.
 
 Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Khi chạm tường, xe không tự bẻ lái về giữa đường. Đánh lái sang phía ngược lại để thoát tường.
 
@@ -14,7 +16,7 @@ Xem mức hư hỏng ở **Body damage**. Nhấn **R** hoặc chạm vào cảnh
 
 ## Chọn phương tiện mới
 
-Vào **Pause → Change car** để mở Garage. Game mở sẵn nhóm của xe đang lái. Chọn **Tất cả** để xem đủ 15 phương tiện hoặc chọn **Siêu xe**, **F1**, **Ô tô điện**, **Mô tô** hay **Đường phố**. Nhóm Đường phố có ván trượt, scooter và BMX.
+Chọn **Garage** ở màn hình chính hoặc **Pause → Change car** khi đang lái. Game mở sẵn nhóm của xe đang lái. Chọn **Tất cả** để xem đủ 15 phương tiện hoặc chọn **Siêu xe**, **F1**, **Ô tô điện**, **Mô tô** hay **Đường phố**. Nhóm Đường phố có ván trượt, scooter và BMX.
 
 Chạm vào tab hoặc dùng **Q / E** trên bàn phím, **LB / RB** trên tay cầm để chuyển nhóm. Đổi tab chỉ lọc danh sách. Chạm vào tên xe hoặc dùng **↑ / ↓** rồi nhấn **Enter** để đổi xe. Dùng **← / →** để đổi màu sơn và **C** để xoay góc nhìn.
 
@@ -41,7 +43,7 @@ Nhấn **R** hoặc chọn **Repair** để trở lại xe ngay. Nếu chờ, ga
 
 ## Phòng đua từ 2 đến 6 người
 
-Mọi người mở cùng phiên bản game và chọn **Pause → Race friends**. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng. Chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
+Mọi người mở cùng phiên bản game và chọn **Đua cùng bạn** ở màn hình chính. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng rồi chọn **Race friends**. Chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
 
 1. Chủ phòng đặt **Room size** từ 2 đến 6 người, tính cả chủ phòng. Mặc định là 6. Mục **Track** có 6 chặng từ 3 đến 5,2 km, mặc định là Costa d’Oro dài 3 km.
 2. Chọn **Create room** rồi **Copy code** để gửi mã 6 chữ số cho bạn bè. Mọi người nhập hoặc dán mã vào **Join with code** để vào phòng. Bạn cũng có thể gửi **Copy invite link** hoặc cho bạn bè quét QR rồi chọn **Join race**.
