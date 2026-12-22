@@ -49,15 +49,18 @@ Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết 
 
 Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng phân chia hai chiều, vạch trắng đứt phân chia các làn cùng chiều. Cả 52 bục nhảy đều rộng đúng một làn ngoài (khoảng 7,68 m), từ vạch trắng đứt đến vạch sát lề. Khi bật Cruise, xe ưu tiên làn trong và kiểm tra khoảng trống ở làn ngoài để vượt.
 
-Nhấn ngắn để chỉnh hướng. Giữ phím trái hoặc phải, đẩy cần lái hoặc kéo vô lăng cảm ứng gần hết hành trình để ôm cua gắt hơn. Thả hoặc đổi hướng để trả lái nhanh.
+Nhấn ngắn để chỉnh hướng. Từ 108 đến 216 km/h, xe giảm dần độ nhạy khi bắt đầu rẽ và bớt trượt ngang khi thả lái hoặc drift. Trên 216 km/h, mức hỗ trợ giữ nguyên. Giữ phím trái hoặc phải, đẩy cần lái hoặc kéo vô lăng cảm ứng gần hết hành trình để ôm cua gắt hơn. Thả hoặc đổi hướng để trả lái nhanh.
 
 Cả 12 phương tiện đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 ## Drift tích nộ và tăng tốc khi thoát cua
 
-1. Nhấn ga một lần để xe tự tăng tốc. Từ khoảng 29 km/h, đánh lái và giữ **Shift** một lần để drift. Bạn có thể giữ qua cua dài mà xe vẫn giữ đà, kể cả khi đánh hết lái. Trên tay cầm, giữ **X / □**. Trên điện thoại, giữ **Drift** trong lúc rẽ.
-2. Khi xe trượt ngang, bình nitro nạp nhanh hơn và thanh drift xuất hiện. Nhả Drift khi thấy **Mini ready** để bứt tốc trong 0,65 giây hoặc chờ **Super ready** để bứt tốc mạnh hơn trong 1,1 giây. Thả lái cùng lúc để xe tự lấy lại hướng theo đường. Bạn vẫn có thể đánh lái để chỉnh hướng. Xe cần còn ga. Cả hai mức đều dùng được khi bình nitro đã đầy và không tiêu hao nitro.
-3. Muốn tăng tốc mạnh hơn, giữ **Ctrl**, **B / ○** hoặc nút **Nitro** trong lúc xe đang bứt tốc. Khi hiện **Nitro combo**, xe dùng nitro trong bình. Thả nút để ngừng tiêu hao.
+Mỗi lượt đua bắt đầu với **0 bình nitro**. Nộ chỉ tăng khi xe có ga, đang đánh lái và thực sự trượt trên mặt đường bằng Drift. Chạy thẳng, chỉ giữ nút Drift, tì tường, xoay tại chỗ hoặc chờ đều không nạp nộ.
+
+1. Nhấn ga một lần để xe tự tăng tốc. Từ khoảng 29 km/h, đánh lái và giữ **Shift** để drift. Trên tay cầm, giữ **X / □**. Trên điện thoại, giữ **Drift** trong lúc rẽ.
+2. Mỗi lần tích đủ 100% nộ, bạn nhận **1 bình**, trữ tối đa **2 bình**. Số **×1** hoặc **×2** cho biết số bình sẵn có. Thanh phần trăm cho biết tiến độ nạp bình tiếp theo. Trên điện thoại, xem vòng nộ quanh nút Nitro. Nộ lẻ được giữ qua các khúc cua và khi sửa xe.
+3. Nhả Drift khi thấy **Mini ready** để bứt tốc trong 0,65 giây hoặc chờ **Super ready** để bứt tốc mạnh hơn trong 1,1 giây. Cả hai đều cần ga và không tốn bình. Thả lái cùng lúc để xe lấy lại hướng theo đường hoặc tiếp tục đánh lái để chỉnh hướng.
+4. Nhấn **Ctrl**, **B / ○** hoặc chạm **Nitro** một lần để dùng 1 bình, tăng tốc trong **3 giây**. Dùng ngay lúc thoát drift để kích hoạt **Nitro combo**. Giữ nút không tự dùng bình thứ hai. Đợi hết lượt tăng tốc rồi nhấn lại. Phanh hoặc sửa xe sẽ ngắt lượt đang dùng.
 
 Bạn có thể trả lái trước khi nhả drift khoảng 0,2 giây. Phanh, đâm xe khác hoặc sửa xe sẽ hủy đà tăng tốc từ drift. Nếu đã bật tăng tốc trước khi lên dốc, xe sẽ giữ lực đẩy đến hết thời gian, kể cả khi đang bay. Xe không tích nộ trên dốc hoặc trên không.
 
@@ -87,7 +90,7 @@ Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Ch
 | Nhấn đúp để bật hoặc tắt bốc đầu | T hoặc W | K hoặc ↑ |
 | Rẽ | A, D | ←, → |
 | Drift khi rẽ | Q | Phím dấu phẩy |
-| Giữ nitro | E | Phím dấu chấm |
+| Nhấn để dùng 1 bình nitro | E | Phím dấu chấm |
 | Sửa xe | R | Backspace |
 
 Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, nhấn tiến một lần nữa. Giữ phanh khi xe đã dừng để lùi. Tạm dừng sẽ ngắt giữ ga. Khi nhấn sửa xe, xe tự giữ ga trở lại.
@@ -121,7 +124,7 @@ Kết nối tay cầm, mở game rồi nhấn một nút để trình duyệt nh
 | Phanh hoặc lùi | LT | L2 |
 | Bật hoặc tắt bốc đầu | Nhấn đúp RT hoặc nhấn cần phải | Nhấn đúp R2 hoặc nhấn R3 |
 | Drift khi rẽ | X | □ |
-| Nitro | B | ○ |
+| Nhấn để dùng 1 bình nitro | B | ○ |
 | Phanh tay | A | × |
 | Đổi góc nhìn | Y | △ |
 | Quan sát hai bên, nhìn sau | Cần phải | Cần phải |
