@@ -14,15 +14,26 @@ Xem mức hư hỏng ở **Body damage**. Nhấn **R** hoặc chạm vào cảnh
 
 ## Chọn phương tiện mới
 
-Trong **Pause → Change car**, chọn một trong 12 mẫu xe. Ba mẫu điện ở cuối danh sách có tốc độ tối đa trong game như sau khi chưa dùng nitro.
+Vào **Pause → Change car** để chọn một trong 15 phương tiện. Bảng dưới ghi tốc độ tối đa trong game của sáu mẫu cuối danh sách khi chưa dùng nitro.
 
 | Số | Mẫu | Kiểu xe | Tốc độ |
 |---|---|---|---|
 | 10 | S24 Volt Deck | Ván trượt điện 4 bánh | 190 km/h |
 | 11 | S24 Pulse Kick | Scooter điện đứng | 215 km/h |
 | 12 | S24 Arc BMX | Xe đạp BMX trợ lực | 205 km/h |
+| 13 | Verona Tempesta GT | Siêu xe V8 tăng áp kép, dẫn động bốn bánh | 350 km/h |
+| 14 | Verona Aquila V10 | Siêu xe V10, dẫn động cầu sau | 370 km/h |
+| 15 | S24 F1 Apex 24 | Xe đua một chỗ, động cơ V6 turbo hybrid | 365 km/h |
 
 Các mẫu này dùng chung nút lái, drift, nitro và nhảy dốc. Mỗi mẫu có màu tia nitro riêng.
+
+Thử góc nhìn người lái trên F1 Apex 24 để thấy buồng lái mở và khung bảo vệ phía trước.
+
+## Va chạm mạnh
+
+Khi lái mô tô, ván trượt, scooter hoặc BMX, cú tông mạnh vào xe khác hoặc đâm thẳng vào rào có thể khiến người lái văng ra, tiếp đất và trượt thêm một đoạn. Quệt nhẹ, drift sát rào hoặc nhảy dốc vẫn giữ người lái trên xe.
+
+Nhấn **R** hoặc chọn **Repair** để trở lại xe ngay. Nếu chờ, game sẽ tự đưa người lái và xe trở lại đường sau 4,8 giây trong game. Khi bật quay chậm lúc va chạm, thời gian chờ thực tế có thể dài hơn.
 
 ## Phòng đua từ 2 đến 6 người
 
@@ -51,7 +62,7 @@ Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng ph�
 
 Nhấn ngắn để chỉnh hướng. Từ 108 đến 216 km/h, xe giảm dần độ nhạy khi bắt đầu rẽ và bớt trượt ngang khi thả lái hoặc drift. Trên 216 km/h, mức hỗ trợ giữ nguyên. Giữ phím trái hoặc phải, đẩy cần lái hoặc kéo vô lăng cảm ứng gần hết hành trình để ôm cua gắt hơn. Thả hoặc đổi hướng để trả lái nhanh.
 
-Cả 12 phương tiện đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
+Cả 15 phương tiện đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 ## Drift tích nộ và tăng tốc khi thoát cua
 
