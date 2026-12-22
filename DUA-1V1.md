@@ -14,7 +14,11 @@ Xem mức hư hỏng ở **Body damage**. Nhấn **R** hoặc chạm vào cảnh
 
 ## Chọn phương tiện mới
 
-Vào **Pause → Change car** để chọn một trong 15 phương tiện. Bảng dưới ghi tốc độ tối đa trong game của sáu mẫu cuối danh sách khi chưa dùng nitro.
+Vào **Pause → Change car** để mở Garage. Game mở sẵn nhóm của xe đang lái. Chọn **Tất cả** để xem đủ 15 phương tiện hoặc chọn **Siêu xe**, **F1**, **Ô tô điện**, **Mô tô** hay **Đường phố**. Nhóm Đường phố có ván trượt, scooter và BMX.
+
+Chạm vào tab hoặc dùng **Q / E** trên bàn phím, **LB / RB** trên tay cầm để chuyển nhóm. Đổi tab chỉ lọc danh sách. Chạm vào tên xe hoặc dùng **↑ / ↓** rồi nhấn **Enter** để đổi xe. Dùng **← / →** để đổi màu sơn và **C** để xoay góc nhìn.
+
+Bảng dưới ghi tốc độ tối đa của sáu mẫu cuối danh sách khi chưa dùng nitro.
 
 | Số | Mẫu | Kiểu xe | Tốc độ |
 |---|---|---|---|
