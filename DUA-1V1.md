@@ -10,7 +10,7 @@ Nhập tên người chơi (1–16 ký tự) rồi bấm **Vào game** hoặc **
 
 Minimap ở góc trên bên phải. Cờ đích hiện khi đến gần cuối chặng. Giữ hết lái để ôm cua, nhấn nhanh để chỉnh nhẹ. Khi chạm tường, xe không tự bẻ lái về giữa đường. Đánh lái sang phía ngược lại để thoát tường.
 
-Mỗi lần quệt vào tường trái hoặc phải, kể cả khi drift hay xoay 360°, xe bị hư hỏng thân vỏ thêm 0,8–2 điểm phần trăm tùy lực va chạm. Tì sát tường chỉ tính một lần. Rời tường rồi va lại sẽ tính thêm, kể cả khi thân xe đã hỏng trên 20%. Quệt tường không làm hỏng động cơ, thủng lốp hay cộng giây phạt.
+Tông rào ở cả hai bên đường làm xe mất tốc ngay. Tốc độ càng cao và góc đâm càng trực diện, xe càng mất nhiều đà. Mỗi lần va chạm làm mức hư hỏng thân vỏ tăng 1,6–10,4 điểm phần trăm trên mặt đường hoặc 6–14,8 điểm khi đang bay. Tì sát rào chỉ tính một lần. Rời rào rồi va lại sẽ tính thêm. Quệt rào không gây thủng lốp, hỏng động cơ hay cộng giây phạt.
 
 Xem mức hư hỏng ở **Body damage**. Nhấn **R** hoặc chạm vào cảnh báo để sửa xe và tự chạy tiếp. Cảnh báo nghiêm trọng hơn như thủng lốp sẽ được ưu tiên hiển thị.
 
@@ -66,13 +66,15 @@ Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết 
 
 Mặt đường rộng 32 m với 4 làn, mỗi chiều 2 làn. Vạch vàng phân chia hai chiều, vạch trắng đứt phân chia các làn cùng chiều. Cả 52 bục nhảy đều rộng đúng một làn ngoài (khoảng 7,68 m), từ vạch trắng đứt đến vạch sát lề. Khi bật Cruise, xe ưu tiên làn trong và kiểm tra khoảng trống ở làn ngoài để vượt.
 
-Nhấn ngắn để chỉnh hướng. Từ 108 đến 216 km/h, xe giảm dần độ nhạy khi bắt đầu rẽ và bớt trượt ngang khi thả lái hoặc drift. Trên 216 km/h, mức hỗ trợ giữ nguyên. Giữ phím trái hoặc phải, đẩy cần lái hoặc kéo vô lăng cảm ứng gần hết hành trình để ôm cua gắt hơn. Thả hoặc đổi hướng để trả lái nhanh.
+Nhấn ngắn để chỉnh hướng. Giữ phím trái hoặc phải, đẩy cần lái hoặc kéo vô lăng cảm ứng gần hết hành trình để ôm cua gắt hơn. Thả hoặc đổi hướng để trả lái nhanh.
+
+Trên 200 km/h, xe tăng tốc từ tốn hơn và lướt chậm hơn cả khi đi thẳng lẫn đổi làn. Đồng hồ và thông số Garage vẫn theo thang tốc độ của xe. Ở cùng số hiển thị, quãng đường đi được mỗi giây giảm khoảng 10% ở 250 km/h, 18% ở 300 km/h và 24% ở 350 km/h so với trước. Đồng hồ tính giờ và thời lượng nitro vẫn chạy như cũ.
 
 Cả 15 phương tiện đều có thể lên dốc khi bánh chạm mép hoặc khi lái chéo vào giữa dốc. Đi ở làn trong để tránh dốc. Minimap báo trước dốc ở bên nào. Để tập riêng, mở **Pause → Route map → Jump ramps** khi lái tự do và chọn một trong 52 điểm xuất phát.
 
 ## Drift tích nộ và tăng tốc khi thoát cua
 
-Mỗi lượt đua bắt đầu với **0 bình nitro**. Nộ chỉ tăng khi xe có ga, đang đánh lái và thực sự trượt trên mặt đường bằng Drift. Chạy thẳng, chỉ giữ nút Drift, tì tường, xoay tại chỗ hoặc chờ đều không nạp nộ.
+Mỗi lượt đua bắt đầu với **0 bình nitro**. Giữ drift càng lâu thì xe càng mất đà, kể cả khi vẫn giữ ga. Nhả drift lúc ra khỏi cua để tận dụng cú tăng tốc. Nộ chỉ tăng khi xe có ga, đang đánh lái và thực sự trượt trên mặt đường bằng Drift. Chạy thẳng, chỉ giữ nút Drift, tì tường, xoay tại chỗ hoặc chờ đều không nạp nộ.
 
 1. Nhấn ga một lần để xe tự tăng tốc. Từ khoảng 29 km/h, đánh lái và giữ **Shift** để drift. Trên tay cầm, giữ **X / □**. Trên điện thoại, giữ **Drift** trong lúc rẽ.
 2. Mỗi lần tích đủ 100% nộ, bạn nhận **1 bình**, trữ tối đa **2 bình**. Số **×1** hoặc **×2** cho biết số bình sẵn có. Thanh phần trăm cho biết tiến độ nạp bình tiếp theo. Trên điện thoại, xem vòng nộ quanh nút Nitro. Nộ lẻ được giữ qua các khúc cua và khi sửa xe.
