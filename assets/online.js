@@ -76,7 +76,7 @@ export class OnlinePlayers {
       // without disclosing other private rooms to the directory.
       if (inviting) {
         const {code, setup:{capacity,sector}} = link
-        profile.room = {code, capacity, sector}
+        profile.room = {code, capacity, sector, items:link.setup.items}
         if (lan) profile.room.proof = link.key
         this.shared = link
       } else if (this.shared === link) profile.keepRoom = true
@@ -255,7 +255,7 @@ export class OnlinePlayers {
     const online = this.phase === 'online'
     const room = f.link?.setup || f
     const intro = online ? (f.link ? 'Mời vào phòng' : 'Bấm Mời để tạo phòng')+' · '+
-      this.sections[room.sector].name+' · '+room.capacity+' chỗ' :
+      ((f.link?room.items:f.itemsOn)?'Đạo cụ · ':'')+this.sections[room.sector].name+' · '+room.capacity+' chỗ' :
       {hidden:'Bạn đang ẩn và không nhận lời mời.',connecting:'Đang tìm người chơi…',
         offline:'Đang kết nối lại. Bạn vẫn có thể dùng mã phòng.'}[this.phase]
     let body = '<div class="onlineSummary">'+this.badge()+'<span>'+(f.lan ? 'LAN' : 'WEB')+'</span></div>'+
@@ -309,7 +309,7 @@ export class OnlinePlayers {
     box.lang = 'vi'
     box.setAttribute('aria-live','polite')
     box.innerHTML = '<div class="offerTitle">'+this.icon('chequers',19)+' Lời mời đua</div>'+
-      '<strong>'+invite.name+' mời bạn vào phòng</strong><p>'+this.sections[invite.sector].name+
+      '<strong>'+invite.name+' mời bạn vào phòng</strong><p>'+(invite.items===true?'Đạo cụ · ':'')+this.sections[invite.sector].name+
       ' · '+invite.capacity+' chỗ</p><div class="offerButtons"><button data-reply="decline">Từ chối</button>'+
       '<button data-reply="accept">Vào phòng '+this.icon('arrow',16)+'</button></div>'
     box.onclick = e => {

@@ -11,6 +11,7 @@ export async function eightDrivers(page, screenshot) {
   assert.match(await size.textContent(), /2 drivers/)
   await page.keyboard.press('ArrowLeft')
   assert.match(await size.textContent(), /8 drivers/)
+  if(process.argv.includes('--items'))await page.locator('[data-action="match-items"]').click()
   await page.locator('[data-action="match-create"]').click()
   await page.locator('#roomNumber').waitFor()
   await page.evaluate(async () => {

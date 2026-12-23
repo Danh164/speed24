@@ -41,6 +41,24 @@ Khi lái mô tô, ván trượt, scooter hoặc BMX, cú tông mạnh vào xe kh
 
 Nhấn **R** hoặc chọn **Repair** để trở lại xe ngay. Nếu chờ, game sẽ tự đưa người lái và xe trở lại đường sau 4,8 giây trong game. Khi bật quay chậm lúc va chạm, thời gian chờ thực tế có thể dài hơn.
 
+## Đua đạo cụ
+
+Từ màn hình chính chọn **Đua đạo cụ**. Chọn **Đua với máy** để chạy chặng 4,4 km với 5 đối thủ, hoặc **Đua cùng bạn** để mở phần tạo phòng cho 2–8 người. Bạn cũng có thể đổi **Chế độ** trong phần tạo phòng hoặc trong **Split screen**. Chọn **Đua tốc độ** để chơi theo luật thường.
+
+Lái xe qua hộp dấu hỏi màu xanh. Hàng hộp đầu tiên cách vạch xuất phát 115 m, các hàng sau cách nhau 210 m. Mỗi xe có một ô đạo cụ và có thể nhặt một món mỗi hàng, kể cả khi xe khác đã đi qua. Chạy lùi qua hàng cũ không cho thêm món. Nếu Xung điện hoặc Sóng âm không còn mục tiêu hợp lệ, đi qua hộp tiếp theo để đổi món.
+
+Nhấn **G**, nhấn cần trái **L3** trên tay cầm hoặc chạm vào ô đạo cụ để dùng. Khi chia màn hình, P1 dùng **G**, P2 dùng **L**. Đạo cụ không tiêu hao hay nạp bình nitro. Drift vẫn là cách tích nộ.
+
+| Đạo cụ | Hiệu ứng |
+| --- | --- |
+| Phản lực | Tăng tốc trong 2,3 giây và xóa hiệu ứng giảm tốc. |
+| Khiên | Xóa hiệu ứng giảm tốc và chặn đòn trong 4,3 giây. |
+| Xung điện | Nhắm xe gần nhất phía trước. Đối thủ có 1,5 giây để bật khiên sau cảnh báo. |
+| Bẫy từ | Đặt một bẫy sau xe trong 14 giây. Né sang bên hoặc bật khiên để tránh bị giảm tốc. |
+| Sóng âm | Làm chậm các đối thủ trong bán kính 65 m. |
+
+Xe phía sau có nhiều cơ hội nhặt Phản lực và Xung điện hơn. Mỗi lượt đua mới bắt đầu với ô đạo cụ trống.
+
 ## Mời người chơi online
 
 Khi vào game, để dấu chọn **Hiện tên và xe online để nhận lời mời**. Bấm **Online** cạnh tên trên màn hình chính hoặc mở **Đua cùng bạn → Người chơi online**. Số online tính cả bạn. Danh sách hiển thị tên, xe và trạng thái của từng tay đua.

@@ -67,7 +67,7 @@ export class RaceDirectory {
     const me = this.sessions.get(key)
     const r = msg.keepRoom === true ? me.room : msg.room
     const room = msg.state === 'room' && validRoom(r) && validCode(r.code) &&
-      this.checkRoom(r, now) ? {code:r.code, sector:r.sector, capacity:r.capacity, proof:r.proof} : null
+      this.checkRoom(r, now) ? {code:r.code, sector:r.sector, capacity:r.capacity, items:r.items===true, proof:r.proof} : null
     Object.assign(me, {name, car:msg.car, state:msg.state, seen:now, room})
     this.prune(now)
 
@@ -101,8 +101,8 @@ export class RaceDirectory {
     for (const {id, from, to, status, ends} of this.invites.values()) {
       if (from === me) reply.sent.push({target:to.id, status})
       if (to === me && status === 'pending') {
-        const {sector, capacity} = from.room
-        reply.inbox.push({id, name:from.name, sector, capacity, ttl:ends-now})
+        const {sector, capacity, items} = from.room
+        reply.inbox.push({id, name:from.name, sector, capacity, items, ttl:ends-now})
       }
     }
     return reply

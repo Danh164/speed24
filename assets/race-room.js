@@ -1,3 +1,4 @@
+import {createItems,advanceItems,itemSnapshot} from './item-race.js'
 // One clock and one result per round, shared by WebRTC and the LAN relay.
 export const MAX_PLAYERS=8
 
@@ -44,6 +45,7 @@ export function resetTiming(room) {
 function begin(room,now){
   room.round++
   room.start=now+4000
+  room.items=room.setup.items?createItems(room.players.length,room.setup.sector*STAGE,raceEnd(room.setup.sector)):null
   resetTiming(room)
   room.expires=now+7200000
   for(const p of room.players)Object.assign(p,{onGrid:p.active,vote:false,back:false,frame:null,contacts:null,d:0})
@@ -79,11 +81,12 @@ function reopen(room,now){
     Object.assign(p,{vote:false,back:false,frame:null,contacts:null,d:0})
   }
   room.start=0
+  room.items=null
   room.expires=now+900000
   resetTiming(room)
 }
 
-function saveFrame(r,seat,{frame,contacts},now){
+function saveFrame(r,seat,{frame,contacts,item},now){
   if(typeof frame!=='string'||frame.length>1800)return
   const p=r.players[seat]
   if(r.finishTimes[seat]!=null)return
@@ -94,6 +97,11 @@ function saveFrame(r,seat,{frame,contacts},now){
      !Number.isFinite(data[7])||data[7]<0||data[7]>raceEnd(r.setup.sector)||!index(data[20],32))return
   p.frame=frame
   p.d=data[7]
+  if(r.items&&now>=r.start){
+    for(const [i,driver] of r.players.entries())if(!driver.active)r.items.players[i].active=false
+    advanceItems(r.items,seat,{d:p.d,l:data[8],lift:data[26]?.[37],wrecked:data[20]&2,
+      finished:p.d===r.items.end&&(data[20]&4)},now,item)
+  }
   // Each seat acknowledges its own collisions. Never broadcast another
   // driver's impulse or let an unbounded side packet reach the relay.
   p.contacts=Array.isArray(contacts)&&contacts.length===r.players.length?contacts.map(entry=>{
@@ -124,7 +132,7 @@ export class RaceRooms{
       const capacity=setup?.capacity??2
       if(!validCar(car)||!index(setup?.sector,sprints.length)||!index(setup.sky,3)||!index(setup.weather,4)||
          !index(capacity,MAX_PLAYERS+1)||capacity<2)return {error:'request'}
-      r={players:[driver(key,car,now,msg.name)],setup:{sector:setup.sector,sky:setup.sky,weather:setup.weather,motion:2,capacity},
+      r={players:[driver(key,car,now,msg.name)],setup:{sector:setup.sector,sky:setup.sky,weather:setup.weather,motion:2,capacity,items:setup.items===true},
          start:0,round:0,expires:now+900000}
       this.rooms.set(code,r)
     }
@@ -185,6 +193,7 @@ export class RaceRooms{
       result:start?r.result:null,order:start?r.order:null,votes:roster.map(p=>p.vote),
       closed:!!r.start&&!players[0].active&&remaining.length===1}
     if(start){
+      if(r.items)row.items=itemSnapshot(r.items,seat)
       row.finishDeadline=r.finishDeadline
       row.finishTimes=r.finishTimes.slice()
       if(roster.length===2)row.frame=roster[1-seat].frame

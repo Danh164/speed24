@@ -10,6 +10,7 @@ server.listen(0,'127.0.0.1')
 await once(server,'listening')
 const url = 'http://127.0.0.1:' + server.address().port
 const web = process.argv.includes('--web')
+const items = process.argv.includes('--items')
 const errors = []
 const sockets = new Map()
 
@@ -55,12 +56,61 @@ async function driver(name, width, height) {
   return page
 }
 const screenshot = (page,name) => process.env.SHOTS ? page.screenshot({path:process.env.SHOTS+'/'+name+'.png'}) : null
+async function soloItems() {
+  const page=await driver('Đạo cụ',1280,800)
+  await page.setViewportSize({width:390,height:844})
+  await screenshot(page,'item-home-phone')
+  await page.setViewportSize({width:1280,height:800})
+  await screenshot(page,'item-home')
+  await page.locator('[data-action="items"]').click()
+  await screenshot(page,'item-menu')
+  await page.locator('[data-action="raceNow"]').click()
+  await page.locator('.itemSlot').waitFor()
+  await page.evaluate(()=>{
+    state.d=93
+    state.l=8
+    app.itemMode.field.random=()=>.98
+    app.invalidate()
+  })
+  await screenshot(page,'item-boxes')
+  await page.keyboard.down('w')
+  await page.waitForFunction(()=>app.itemMode.view?.held)
+  await page.keyboard.up('w')
+  await screenshot(page,'item-picked')
+  await page.keyboard.press('g')
+  await page.waitForFunction(()=>app.itemMode.view?.boost>0)
+  assert.equal(await page.evaluate(()=>state.itemFx),1)
+  await screenshot(page,'item-used')
+  console.log('Solo pickup, use and boost passed')
+  await page.evaluate(()=>app.restart(0,'drive'))
+  assert.equal(await page.locator('.itemSlot').count(),0)
+  await page.evaluate(()=>app.menu.show('pause'))
+  await page.locator('[data-action="race"]').click()
+  await page.locator('[data-action="raceNow"]').click()
+  assert.equal(await page.evaluate(()=>app.itemMode.field),null)
+  assert.equal(await page.locator('.itemSlot').count(),0)
+}
+
 async function splitRace() {
   const page = await driver('P1',1280,800)
   await page.locator('[data-action="match"]').click()
+  if(items)await page.locator('[data-action="match-items"]').click()
   await page.locator('[data-action="match-split"]').click()
   await page.locator('[data-action="match-play"]').click()
   await page.waitForFunction(() => app.friends.link?.second?.state.pair && !app.duo.locked,null,{timeout:90000})
+  if(items){
+    await page.evaluate(()=>{
+      const link=app.friends.link
+      link.field.random=()=>0
+      state.d=state.entry+142
+      link.second.state.d=state.entry+120
+    })
+    await page.waitForFunction(()=>app.itemMode.view?.held==='shield' && app.friends.link.second.itemMode.view?.held==='boost')
+    await page.keyboard.press('g')
+    await page.keyboard.press('l')
+    await page.waitForFunction(()=>app.itemMode.view.shield>0 && app.friends.link.second.itemMode.view.boost>0)
+    console.log('P1 and P2 used separate items')
+  }
   for (const seat of [1,0]) {
     await page.evaluate(seat => {
       const state = (seat ? app.friends.link.second : app).state
@@ -112,7 +162,12 @@ async function onlineRace() {
   await guest.keyboard.press('Escape')
   await guest.locator('.onlineEntry').waitFor()
   console.log('Hide, show and return to home')
-  await host.locator('.onlineEntry').click()
+  if(items){
+    await host.locator('[data-action="items"]').click()
+    await host.locator('[data-action="item-room"]').click()
+    assert.match(await host.locator('[data-action="match-items"]').textContent(), /Đua đạo cụ/)
+    await host.locator('[data-action="match-online"]').click()
+  }else await host.locator('.onlineEntry').click()
   const invite = host.locator('button.onlinePlayer').filter({hasText:'Tay đua 2'})
   await invite.waitFor()
   await screenshot(host,'drivers')
@@ -122,6 +177,7 @@ async function onlineRace() {
   assert.match(await guest.locator('#raceOffer').innerText(),/Chủ phòng/)
   assert.equal(await host.evaluate(() => window.app.online.profile().room), undefined)
   assert.equal(await guest.evaluate(() => window.app.online.data.inbox[0].code), undefined)
+  if(items)assert.match(await guest.locator('#raceOffer').innerText(),/Đạo cụ/)
   await screenshot(guest,'offer')
   await guest.locator('[data-reply=decline]').click()
   await host.locator('[data-action="match-online"]').click()
@@ -157,6 +213,19 @@ async function onlineRace() {
     })
     await page.waitForFunction(() => state.finished)
   }
+  if(items){
+    for (const [page,d] of [[host,145],[guest,120]]) {
+      await page.waitForFunction(()=>!app.duo.locked)
+      await page.evaluate(d=>{state.d=state.entry+d},d)
+      await page.waitForFunction(()=>app.itemMode.view?.held)
+    }
+    await screenshot(guest,'item-guest')
+    await guest.locator('.itemSlot').click()
+    await guest.waitForFunction(()=>!app.itemMode.view.held)
+    await host.keyboard.press('g')
+    await host.waitForFunction(()=>!app.itemMode.view.held)
+    console.log('Both drivers received and used items')
+  } else assert.equal(await host.locator('.itemSlot').count(),0)
   await crossLine(host)
   await host.locator('.finishWait.atLine').waitFor()
   await guest.locator('.finishWait.onTrack').waitFor()
@@ -184,6 +253,7 @@ async function onlineRace() {
     await page.waitForFunction(() => app.friends.link?.round === 2 && state.pair?.match && !state.finished)
     assert.deepEqual(await page.evaluate(() => app.friends.link.cars),[1,0])
     assert.equal(await page.locator('.finishWait').count(),0)
+    if(items)await page.waitForFunction(()=>app.itemMode.view?.token===0)
   }
   console.log('Wait, ranking, cups, lobby and second round passed')
   if (process.argv.includes('--timeout')) {
@@ -201,7 +271,8 @@ async function onlineRace() {
 }
 try {
   browser = await chromium.launch({channel:'chrome', headless:true, args:['--disable-background-networking','--mute-audio','--enable-unsafe-swiftshader']})
-  if (process.argv.includes('--split')) await splitRace()
+  if (process.argv.includes('--solo-items')) await soloItems()
+  else if (process.argv.includes('--split')) await splitRace()
   else if (process.argv.includes('--eight')) await eightDrivers(await driver('Chủ phòng',1280,800),screenshot)
   else await onlineRace()
   assert.deepEqual(errors,[])

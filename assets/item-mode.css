@@ -1,0 +1,59 @@
+.startMenu .raceModes .itemEntry {
+  border-color:#65e6f094;
+  background:repeating-linear-gradient(112deg,#0d233bf2 0 7px,#122c45f2 7px 13px);
+}
+.startMenu .itemEntry svg,.startMenu .itemEntry .end {color:#81f7ff}
+.startMenu .itemEntry svg {width:1.38em; height:1.38em}
+@media(max-aspect-ratio:21/20) {
+  .home .stageBody:has(.itemEntry){top:42%}
+  .home .startMenu:has(.itemEntry) .raceModes .row{min-height:clamp(36px,5.2vh,70px)}
+}
+.itemIntro,.itemGuide>div {display:flex;align-items:center;gap:.8em}
+.itemIntro {
+  color:#e3ecf1; line-height:1.4; background:linear-gradient(108deg,#104351ad,#11223561);
+  padding:.8em 1em; border-left:3px solid #62e8f1; margin-bottom:.72em;
+}
+.itemSetup {font-size:clamp(14px,min(1.33vw,2.17vh),28px)}
+.itemIntro b,.itemIntro svg {color:#88f9ff}
+.itemIntro svg {width:2.3em;height:2.3em;flex:none}
+.itemGuide {margin:.72em .42em; font-size:.94em}
+.itemGuide>div {min-height:2.45em; padding:.34em 0; border-bottom:1px solid #ccd9ec26}
+.itemGuide strong {font-weight:630; white-space:nowrap}
+.itemGuide span {margin-left:auto; color:#c5d3db; text-align:right}
+.itemGuide svg {width:1.4em; height:1.4em; color:var(--power);flex:none}
+[data-kind=box]{--power:#81eeff}
+[data-kind=boost]{--power:#ffcb52}
+[data-kind=shield]{--power:#5df1bf}
+[data-kind=mine]{--power:#ff8251}
+[data-kind=bolt]{--power:#80d9ff}
+[data-kind=pulse]{--power:#d8a0ff}
+#hud .itemSlot {
+  position:absolute; z-index:8; top:22%; left:var(--safeL,var(--edge,3.5vw)); display:flex;
+  align-items:center; gap:.75em; color:#fff; background:linear-gradient(110deg,#0f1b28f5,#0a1424d9);
+  border:1px solid #c7f3ff45; border-left:3px solid var(--power); padding:.58em .82em .58em .64em;
+  font-size:clamp(15px,min(1.24vw,2.12vh),30px); box-shadow:0 6px 20px #01071155;
+  text-align:left; line-height:1.2; touch-action:manipulation; pointer-events:auto;
+}
+#hud .itemSlot[hidden]{display:none}
+.itemSlot .itemIcon {display:grid;place-items:center;width:2.6em;height:2.6em;background:#ffffff0f;transform:skew(-8deg);color:var(--power)}
+.itemSlot .itemIcon svg {width:1.9em;height:1.9em;filter:drop-shadow(0 0 6px currentColor);transform:skew(8deg)}
+.itemText {display:grid;gap:.18em}
+.itemText b {font-weight:780;font-style:italic;font-size:1.16em;color:var(--power)}
+.itemText small {color:#d5e2ee;white-space:nowrap}
+.itemSlot kbd {border:1px solid currentColor;padding:.25em .48em;border-radius:4px;font-weight:650;font-size:.85em}
+.itemSlot:not([data-kind=box]):active {transform:scale(.96)}
+.itemStatus {position:absolute;top:calc(100% + 5px);left:-3px;padding:.48em .74em;white-space:nowrap;background:#10202ded;color:var(--power);font-weight:650}
+.itemSlot.danger .itemStatus {background:#931d22eb;color:white}
+@media(pointer:coarse),(max-width:660px),(max-height:520px) {
+  #hud .itemSlot {font-size:13px; top:26%; left:max(12px,env(safe-area-inset-left)); gap:.55em; padding:.46em .58em}
+  .itemSlot .itemIcon {width:2.15em;height:2.15em}
+  .itemSlot .itemText b {font-size:1.04em}
+}
+:is(.twoDrivers,.secondDriver) #hud .itemSlot {font-size:13px;left:18px}
+@media(pointer:coarse) {
+  .itemSlot kbd {display:none}
+}
+@media(max-height:420px) {
+  .itemSlot .itemText small {display:none}
+  #hud .itemSlot {top:27%}
+}

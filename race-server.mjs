@@ -14,12 +14,12 @@ function addresses(){
   return Object.values(networkInterfaces()).flat().filter(a=>a?.family==='IPv4'&&!a.internal).map(a=>a.address)
 }
 export function lanDirectory(rooms){
-  return new RaceDirectory(driverName,({code,proof,sector,capacity},now)=>{
+  return new RaceDirectory(driverName,({code,proof,sector,capacity,items},now)=>{
     const room=rooms.rooms.get(code)
     if(!room||room.start||room.expires<=now)return false
     const host=room.players[0]
     return host.key===proof&&host.active&&now-host.seen<=grace&&
-      room.setup.sector===sector&&room.setup.capacity===capacity&&room.players.length<capacity
+      room.setup.items===(items===true)&&room.setup.sector===sector&&room.setup.capacity===capacity&&room.players.length<capacity
   })
 }
 export function raceServer(root=dirname(file)){
