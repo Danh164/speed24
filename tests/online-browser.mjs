@@ -99,6 +99,8 @@ async function soloItems() {
   assert.equal(await page.evaluate(()=>app.itemMode.field.players[1].slow),0)
   console.log('Solo pulse hit the leading AI driver')
   await page.evaluate(()=>{
+    // Isolate the player's shot from random AI counterattacks.
+    for(const bot of app.itemMode.field.players.slice(1))bot.think=Infinity
     app.itemMode.field.random=()=>.95
     state.traffic[0].d=665
     state.traffic[1].d=585
@@ -108,7 +110,7 @@ async function soloItems() {
   await page.keyboard.press('g')
   await page.waitForFunction(()=>app.itemMode.scene.pool.rocket.used>0)
   await screenshot(page,'rocket-flight')
-  await page.waitForFunction(()=>state.traffic[0].wrecked)
+  await page.waitForFunction(()=>app.itemMode.field.players[1].rocketHits===1 && state.traffic[0].wrecked)
   assert.ok(await page.evaluate(()=>state.traffic[0].bodyWear>0 && state.traffic[0].lastImpact.critical))
   await screenshot(page,'rocket-hit')
   console.log('Rocket destroyed the leading AI car')
