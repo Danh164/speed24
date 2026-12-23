@@ -2,6 +2,7 @@
 import {once} from 'node:events'
 import {strict as assert} from 'node:assert'
 import {raceServer} from '../race-server.mjs'
+import {eightDrivers} from './eight-drivers.mjs'
 
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const server = raceServer()
@@ -180,6 +181,7 @@ async function onlineRace() {
 try {
   browser = await chromium.launch({channel:'chrome', headless:true, args:['--disable-background-networking','--mute-audio','--enable-unsafe-swiftshader']})
   if (process.argv.includes('--split')) await splitRace()
+  else if (process.argv.includes('--eight')) await eightDrivers(await driver('Chủ phòng',1280,800),screenshot)
   else await onlineRace()
   assert.deepEqual(errors,[])
 } finally {

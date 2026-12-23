@@ -1,5 +1,12 @@
 // One clock and one result per round, shared by WebRTC and the LAN relay.
-export const MAX_PLAYERS=6
+export const MAX_PLAYERS=8
+
+// The 32 m road fits eight cars abreast at the original two-car spacing.
+// Ignore vacant seats when centring a rematch after a player leaves.
+export function gridOffset(seat,active){
+  const grid=active.flatMap((present,index)=>present?[index]:[])
+  return (grid.indexOf(seat)-(grid.length-1)/2)*3.36
+}
 // Metres on the same road for the simulation and both room transports.
 export const STAGE=4000
 // Race lengths in metres from the six scenic starts. A race can span

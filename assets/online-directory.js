@@ -1,3 +1,7 @@
+import {MAX_PLAYERS,sprints} from './race-room.js'
+
+export const MAX_INVITES = MAX_PLAYERS - 1
+
 // One directory per LAN server or per site (hosted by an elected WebRTC peer).
 // Only the caller's private session or data channel can act on its invitations.
 export function randomId() {
@@ -9,8 +13,8 @@ export const validId = id => typeof id === 'string' && /^[0-9a-f]{32}$/.test(id)
 export const validPlayer = p => Number.isInteger(p?.car) && p.car >= 0 && p.car < 15 &&
   ['ready', 'drive', 'room', 'race', 'busy'].includes(p.state)
 export const available = p => p?.state === 'ready' || p?.state === 'drive'
-export const validRoom = r => Number.isInteger(r?.sector) && r.sector >= 0 && r.sector < 6 &&
-  Number.isInteger(r.capacity) && r.capacity >= 2 && r.capacity <= 6
+export const validRoom = r => Number.isInteger(r?.sector) && r.sector >= 0 && r.sector < sprints.length &&
+  Number.isInteger(r.capacity) && r.capacity >= 2 && r.capacity <= MAX_PLAYERS
 export const validCode = code => typeof code === 'string' && /^[0-9]{6}$/.test(code)
 
 const lifetime = 16000
@@ -74,8 +78,8 @@ export class RaceDirectory {
       const pending = [...this.invites.values()]
       if (!room || !available(target)) reply.error = 'unavailable'
       else if (pending.some(i => i.from === me && i.to === target) ||
-               pending.filter(i => i.from === me).length >= 5 ||
-               pending.filter(i => i.to === target).length >= 5) reply.error = 'wait'
+               pending.filter(i => i.from === me).length >= MAX_INVITES ||
+               pending.filter(i => i.to === target).length >= MAX_INVITES) reply.error = 'wait'
       else {
         const id = randomId()
         this.invites.set(id, {id, from:me, to:target, code:room.code, status:'pending', ends:now+inviteLifetime})

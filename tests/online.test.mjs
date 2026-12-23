@@ -102,3 +102,22 @@ test('static directory is scoped to the host and directory, independent of race 
   assert.equal(id('https://example.org/game/'),id('https://example.org/game/index.html#race=123456'))
   assert.notEqual(id('https://example.org/game/'),id('https://example.org/other/'))
 })
+
+test('a host can invite seven different drivers into an eight-seat room', () => {
+  const rooms=new RaceRooms()
+  const directory=lanDirectory(rooms)
+  rooms.handle({op:'create',code,key,setup:{...setup,capacity:8},car:host.car,name:host.name},now)
+  for(let i=1;i<=8;i++)directory.handle(i,{...guest,name:'P'+i},now)
+  const owner={...host,room:{...host.room,capacity:8}}
+  const {people}=directory.handle('host',owner,now)
+  const invite=target=>directory.handle('host',{...owner,op:'invite',target},now)
+  for(let i=0;i<7;i++)assert.equal(invite(people[i].id).sent.length,i+1)
+  assert.equal(invite(people[7].id).error,'wait')
+  for(let i=1;i<=7;i++){
+    const {inbox}=directory.handle(i,guest,now)
+    assert.equal(inbox[0].capacity,8)
+    assert.equal(directory.handle(i,{...guest,op:'accept',id:inbox[0].id},now).code,code)
+    const row=rooms.handle({op:'join',code,key:String(i).repeat(43),car:guest.car,name:'P'+i},now)
+    assert.equal(!!row.start,i===7)
+  }
+})

@@ -1,4 +1,4 @@
-import {available, validId, validPlayer, validRoom, validCode} from './online-directory.js'
+import {MAX_INVITES, available, validId, validPlayer, validRoom, validCode} from './online-directory.js'
 import {LanTransport, PeerTransport} from './online-transport.js'
 
 const visibilityKey = 'speed24-show-online'
@@ -108,8 +108,8 @@ export class OnlinePlayers {
       this.data = {
         people:reply.people.slice(0,128).filter(p => validPlayer(p) && validId(p.id) && safeName(p.name))
           .map(p => ({id:p.id, name:safeName(p.name), car:p.car, state:p.state})),
-        sent:reply.sent.slice(0,5).filter(i => validId(i?.target) && typeof i.status === 'string' && Object.hasOwn(sentLabels,i.status)),
-        inbox:reply.inbox.slice(0,5).filter(i => validRoom(i) && validId(i.id) && safeName(i.name) &&
+        sent:reply.sent.slice(0,MAX_INVITES).filter(i => validId(i?.target) && typeof i.status === 'string' && Object.hasOwn(sentLabels,i.status)),
+        inbox:reply.inbox.slice(0,MAX_INVITES).filter(i => validRoom(i) && validId(i.id) && safeName(i.name) &&
           Number.isFinite(i.ttl) && i.ttl > 0).map(i => ({...i, name:safeName(i.name)}))
       }
       this.phase = 'online'
@@ -164,6 +164,7 @@ export class OnlinePlayers {
       this.creating = null
       this.update({op:'invite', target})
     } else if (!link || link.start) {
+      this.alert?.remove()
       this.creating = this.shared = this.queued = null
       if (this.friends.mode === 'online') this.friends.mode = 'choose'
       this.update()

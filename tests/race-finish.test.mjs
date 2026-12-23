@@ -150,3 +150,36 @@ test('split-screen waits for P1 after P2 wins, then awards both places', () => {
   assert.deepEqual(link.order,[1,0])
   assert.deepEqual(link.finishTimes,[3900,2400])
 })
+
+test('eight-seat room starts on the eighth join, preserves all contacts and excludes a ninth driver', () => {
+  const {request,drive}=race(8,8)
+  const row=request(0)
+  assert.ok(row.start)
+  assert.equal(row.cars.length,8)
+  assert.deepEqual(request(8,'join'),{error:'closed'})
+  const contacts=Array.from({length:8},(_,seat)=>[seat,[]])
+  const frame=Array(27).fill(0)
+  frame[0]=2
+  frame[1]=row.now
+  frame[2]=7
+  request(7,'sync',{frame:JSON.stringify(frame),contacts})
+  for(let i=0;i<7;i++){
+    const update=request(i)
+    assert.equal(update.frames[7],JSON.stringify(frame))
+    assert.deepEqual(update.contacts[7],[i,[]])
+  }
+  const order=[7,5,0,2,1,3,6,4]
+  for(const seat of order)drive(seat)
+  for(const seat of order)assert.deepEqual(request(seat).order,order)
+  for(const seat of order)request(seat,'lobby')
+  assert.equal(request(0).start,0)
+  assert.equal(request(0,'start').round,2)
+})
+
+test('room creation allows 7 or 8 seats and rejects 9', () => {
+  for(const capacity of [7,8,9]){
+    const row=new RaceRooms().handle({op:'create',code,key:'x'.repeat(43),car:0,setup:{...setup,capacity}})
+    if(capacity===9)assert.equal(row.error,'request')
+    else assert.equal(row.setup.capacity,capacity)
+  }
+})

@@ -52,11 +52,11 @@ Khi vào game, để dấu chọn **Hiện tên và xe online để nhận lời
 
 Bản LAN hiển thị người chơi cùng máy chủ. Trên bản web, hãy mở cùng địa chỉ game. Một trình duyệt trong nhóm tạm giữ danh sách và chuyển tiếp lời mời qua PeerJS, bao gồm mã phòng khi bạn gửi lời mời. Nếu trình duyệt này đóng, game tự kết nối lại và bạn có thể cần mời lại. Khi danh sách mất kết nối, bạn vẫn có thể thử vào phòng bằng mã.
 
-## Phòng đua từ 2 đến 6 người
+## Phòng đua từ 2 đến 8 người
 
 Mọi người mở cùng phiên bản game và chọn **Đua cùng bạn** ở màn hình chính. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng rồi chọn **Race friends**. Chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
 
-1. Chủ phòng đặt **Room size** từ 2 đến 6 người, tính cả chủ phòng. Mặc định là 6. Mục **Track** có 6 chặng từ 3 đến 5,2 km, mặc định là Costa d’Oro dài 3 km.
+1. Chủ phòng đặt **Room size** từ 2 đến 8 người, tính cả chủ phòng. Mặc định là 8. Chủ phòng có thể gửi lời mời cho 7 người cùng lúc. Mục **Track** có 6 chặng từ 3 đến 5,2 km, mặc định là Costa d’Oro dài 3 km.
 2. Chọn **Create room** rồi **Copy code** để gửi mã 6 chữ số cho bạn bè. Mọi người nhập hoặc dán mã vào **Join with code** để vào phòng. Bạn cũng có thể gửi **Copy invite link** hoặc cho bạn bè quét QR rồi chọn **Join race**.
 3. Khi có ít nhất 2 người, chủ phòng có thể bấm **Start race**. Phòng đủ người sẽ tự đếm ngược 4 giây. Nếu muốn đua tay đôi ngay khi bạn vào, chọn **Room size → 2 drivers** trước khi tạo phòng.
 4. Sau khi bắt đầu đếm ngược, phòng ngừng nhận người mới. Vị trí trong đoàn đua hiển thị ở góc trên bên trái. Mở menu tạm dừng vẫn tính giờ.
