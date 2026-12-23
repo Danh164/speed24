@@ -84,6 +84,18 @@ export async function eightDrivers(page, screenshot) {
     assert.deepEqual(await page.evaluate(()=>app.itemMode.view.effects.flatMap((e,i)=>e[4]?[i]:[])),[3])
     await page.waitForFunction(()=>guests.find(g=>g.link.seat===3).link.items?.slow>0)
     console.log('Only the new leader received the bolt in an eight-player race')
+    await page.evaluate(()=>{
+      const link=app.friends.link
+      link.online.rooms.rooms.get(link.code).items.random=()=>.95
+      guests.find(g=>g.link.seat===7).offset=420
+    })
+    await page.waitForFunction(()=>app.itemMode.view.leader===7)
+    await page.evaluate(()=>{state.d=state.entry+330})
+    await page.waitForFunction(()=>app.itemMode.view.held==='rocket')
+    await page.keyboard.press('g')
+    await page.waitForFunction(()=>guests.find(g=>g.link.seat===7).link.items?.rocketHits===1)
+    assert.deepEqual(await page.evaluate(()=>guests.filter(g=>g.link.items.rocketHits).map(g=>g.link.seat)),[7])
+    console.log('Only the latest leader received rocket damage')
   }
   await page.evaluate(() => {
     for (const guest of guests) guest.done=true

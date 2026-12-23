@@ -1,14 +1,81 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createItems,advanceItems,itemSnapshot,itemForce,validItems} from '../assets/item-race.js'
+import {itemKinds,createItems,advanceItems,itemSnapshot,itemForce,validItems} from '../assets/item-race.js'
+import {applyRocketHit} from '../assets/item-mode.js'
 import {RaceRooms} from '../race-room.mjs'
 
 function game(count=2){
-  const field=createItems(count,0,3000,()=>0)
+  const field=createItems(count,0,3000,()=>.2)
   const move=(seat,d,now,item,l=0)=>advanceItems(field,seat,{d,l},now,item)
   const give=(seat,held)=>Object.assign(field.players[seat],{held,token:1})
   return {field,move,give,players:field.players}
 }
+
+test('all positions draw from the same six equal intervals, including Top 1',()=>{
+  assert.deepEqual(itemKinds,['boost','shield','bolt','mine','pulse','rocket'])
+  for(let i=0;i<60;i++){
+    const {field,move,players}=game(8)
+    field.random=()=>(i+.5)/60
+    for(let seat=0;seat<8;seat++)move(seat,190-seat*10,1)
+    assert.deepEqual(players.map(p=>p.held),Array(8).fill(itemKinds[Math.floor(i/10)]))
+  }
+})
+
+test('rocket follows the original leader, hits once and remains recorded after later events',()=>{
+  const {field,move,give,players}=game(3)
+  move(1,700,1)
+  move(2,550,1)
+  give(0,'rocket')
+  move(0,70,100,1,-3)
+  const shot=itemSnapshot(field,1)
+  assert.ok(validItems(shot,3))
+  assert.deepEqual(shot.effects[1][6],{d:70,l:-3})
+  assert.equal(shot.incoming,1600)
+  assert.equal(players[0].held,'')
+  move(2,800,900)
+  move(1,730,1599)
+  assert.equal(players[1].rocketHits,0)
+  move(1,740,1600)
+  assert.deepEqual(players.map(p=>p.rocketHits),[0,1,0])
+  assert.equal(players[1].event,'rocketHit')
+  assert.equal(players[1].rocket,null)
+  assert.ok(players[1].blast>1600)
+  move(1,750,1700,1)
+  const after=itemSnapshot(field,1)
+  assert.equal(after.event,'pickup')
+  assert.ok(after.shield>1700)
+  assert.equal(after.rocketHits,1)
+  assert.equal(validItems({...after,rocketHits:-1},3),false)
+  assert.equal(validItems({...after,rocketHits:1.5},3),false)
+  shot.effects[1][6].d=Infinity
+  assert.equal(validItems(shot,3),false)
+  const car={car:{weight:1100},bodyWear:0,vel:60,time:2}
+  applyRocketHit(car,after.rocketHits)
+  assert.equal(car.wrecked,true)
+  assert.ok(car.bodyWear>0 && car.vel<60)
+  Object.assign(car,{wrecked:false,bodyWear:0})
+  applyRocketHit(car,after.rocketHits)
+  assert.equal(car.wrecked,false)
+  assert.equal(car.bodyWear,0)
+})
+
+test('shield, finishing and an existing wreck prevent rocket damage',()=>{
+  for(const reason of ['shield','finished','wrecked']){
+    const {field,move,give,players}=game()
+    move(1,80,1)
+    give(0,'rocket')
+    move(0,30,100,1)
+    if(reason==='shield'){
+      give(1,'shield')
+      move(1,85,1599,1)
+    }
+    advanceItems(field,1,{d:95,l:0,[reason]:true},1601)
+    if(reason==='shield')assert.equal(players[1].event,'blocked')
+    assert.equal(players[1].rocketHits,0)
+    assert.equal(players[1].incoming,0)
+    assert.equal(players[1].blast,0)
+  }
+})
 
 test('crossing a pickup row at speed gives one item and reversing cannot farm that row',()=>{
   const {players,move}=game()
@@ -125,7 +192,7 @@ test('the targeted driver can dodge a mine or wait for it to expire',()=>{
 })
 
 test('the leader keeps an attack without hitting anyone and can exchange it at the next box',()=>{
-  for(const kind of ['bolt','pulse','mine']){
+  for(const kind of ['bolt','pulse','mine','rocket']){
     const {move,give,field,players}=game()
     move(1,5,1)
     give(0,kind)

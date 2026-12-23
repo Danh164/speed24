@@ -27,6 +27,7 @@
 [data-kind=mine]{--power:#ff8251}
 [data-kind=bolt]{--power:#80d9ff}
 [data-kind=pulse]{--power:#d8a0ff}
+[data-kind=rocket]{--power:#ff6979}
 #hud .itemSlot {
   position:absolute; z-index:8; top:22%; left:var(--safeL,var(--edge,3.5vw)); display:flex;
   align-items:center; gap:.75em; color:#fff; background:linear-gradient(110deg,#0f1b28f5,#0a1424d9);

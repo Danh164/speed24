@@ -47,7 +47,7 @@ Từ màn hình chính chọn **Đua đạo cụ**. Chọn **Đua với máy** �
 
 Lái xe qua hộp dấu hỏi màu xanh. Hàng hộp đầu tiên cách vạch xuất phát 115 m, các hàng sau cách nhau 210 m. Mỗi xe có một ô đạo cụ và có thể nhặt một món mỗi hàng, kể cả khi xe khác đã đi qua. Chạy lùi qua hàng cũ không cho thêm món. Khi cầm đạo cụ tấn công, ô đồ hiển thị người đang dẫn đầu trong số các xe còn đua. Mục tiêu được khóa lúc bấm dùng, kể cả khi thứ hạng thay đổi sau đó.
 
-Nếu bạn đang dẫn đầu, bạn chỉ nhặt được Khiên hoặc Phản lực. Nếu vượt lên Top 1 khi đã cầm món tấn công, bạn có thể giữ món đó đến khi bị vượt hoặc đi qua hộp mới để đổi món.
+Cả sáu đạo cụ đều có cơ hội xuất hiện như nhau (1/6), kể cả khi bạn đang dẫn đầu. Nếu đang ở Top 1 và cầm món tấn công, bạn có thể giữ món đó đến khi bị vượt hoặc đi qua hộp tiếp theo để đổi ngẫu nhiên. Bấm dùng khi đang dẫn đầu sẽ giữ nguyên món.
 
 Nhấn **G**, nhấn cần trái **L3** trên tay cầm hoặc chạm vào ô đạo cụ để dùng. Khi chia màn hình, P1 dùng **G**, P2 dùng **L**. Đạo cụ không tiêu hao hay nạp bình nitro. Drift vẫn là cách tích nộ.
 
@@ -58,8 +58,9 @@ Nhấn **G**, nhấn cần trái **L3** trên tay cầm hoặc chạm vào ô đ
 | Xung điện | Nhắm xe Top 1 dù ở xa. Đối thủ có 1,5 giây để bật khiên sau cảnh báo. |
 | Bẫy từ | Đặt bẫy trước xe Top 1 tối đa 75 m. Bẫy tồn tại 14 giây và chỉ tác động lên xe đã bị khóa. Có thể né sang bên hoặc bật khiên. |
 | Sóng âm | Làm chậm riêng xe Top 1 trong 1,1 giây ở mọi khoảng cách. |
+| Tên lửa | Bay thẳng tới xe Top 1 trong 1,5 giây. Bật Khiên trước khi trúng để chặn. Nếu trúng, xe hư hỏng nặng và mất lái. Nhấn **R** để sửa ngay hoặc chờ xe tự phục hồi. |
 
-Xe phía sau có nhiều cơ hội nhặt Phản lực và Xung điện hơn. Mỗi lượt đua mới bắt đầu với ô đạo cụ trống.
+Mỗi lượt đua mới bắt đầu với ô đạo cụ trống.
 
 ## Mời người chơi online
 

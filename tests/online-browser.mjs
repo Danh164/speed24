@@ -2,10 +2,12 @@
 import {once} from 'node:events'
 import {strict as assert} from 'node:assert'
 import {raceServer} from '../race-server.mjs'
+import {RaceRooms} from '../race-room.mjs'
 import {eightDrivers} from './eight-drivers.mjs'
 
 const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
-const server = raceServer()
+const rooms = new RaceRooms()
+const server = raceServer(undefined,rooms)
 server.listen(0,'127.0.0.1')
 await once(server,'listening')
 const url = 'http://127.0.0.1:' + server.address().port
@@ -69,7 +71,7 @@ async function soloItems() {
   await page.evaluate(()=>{
     state.d=93
     state.l=8
-    app.itemMode.field.random=()=>.98
+    app.itemMode.field.random=()=>0
     app.invalidate()
   })
   await screenshot(page,'item-boxes')
@@ -85,7 +87,7 @@ async function soloItems() {
   const leader=await page.evaluate(()=>{
     state.traffic[0].d=420
     state.traffic[1].d=640
-    app.itemMode.field.random=()=>.85
+    app.itemMode.field.random=()=>.75
     state.d=330
     return state.traffic[1].name
   })
@@ -96,6 +98,20 @@ async function soloItems() {
   assert.equal(await page.evaluate(()=>state.traffic[1].itemFx),-1)
   assert.equal(await page.evaluate(()=>app.itemMode.field.players[1].slow),0)
   console.log('Solo pulse hit the leading AI driver')
+  await page.evaluate(()=>{
+    app.itemMode.field.random=()=>.95
+    state.traffic[0].d=665
+    state.traffic[1].d=585
+    state.d=545
+  })
+  await page.waitForFunction(()=>app.itemMode.view?.held==='rocket' && app.itemMode.view.leader===1)
+  await page.keyboard.press('g')
+  await page.waitForFunction(()=>app.itemMode.scene.pool.rocket.used>0)
+  await screenshot(page,'rocket-flight')
+  await page.waitForFunction(()=>state.traffic[0].wrecked)
+  assert.ok(await page.evaluate(()=>state.traffic[0].bodyWear>0 && state.traffic[0].lastImpact.critical))
+  await screenshot(page,'rocket-hit')
+  console.log('Rocket destroyed the leading AI car')
   await page.evaluate(()=>app.restart(0,'drive'))
   assert.equal(await page.locator('.itemSlot').count(),0)
   await page.evaluate(()=>app.menu.show('pause'))
@@ -115,7 +131,8 @@ async function splitRace() {
   if(items){
     await page.evaluate(()=>{
       const link=app.friends.link
-      link.field.random=()=>0
+      const rolls=[.2,0]
+      link.field.random=()=>rolls.shift()
       state.d=state.entry+142
       link.second.state.d=state.entry+120
     })
@@ -126,7 +143,7 @@ async function splitRace() {
     console.log('P1 and P2 used separate items')
     await page.evaluate(()=>{
       const link=app.friends.link
-      link.field.random=()=>.99
+      link.field.random=()=>.55
       state.d=state.entry+330
       link.second.state.d=state.entry+370
     })
@@ -241,15 +258,46 @@ async function onlineRace() {
     await page.waitForFunction(() => state.finished)
   }
   if(items){
+    if(web)await host.evaluate(()=>{
+      const link=app.friends.link
+      link.online.rooms.rooms.get(link.code).items.random=()=>.95
+    })
+    else {
+      const rolls=[.2,.95]
+      rooms.rooms.get(code).items.random=()=>rolls.shift()??0
+    }
     for (const [page,d] of [[host,145],[guest,120]]) {
       await page.waitForFunction(()=>!app.duo.locked)
       await page.evaluate(d=>{state.d=state.entry+d},d)
       await page.waitForFunction(()=>app.itemMode.view?.held)
     }
+    assert.equal(await host.evaluate(()=>app.itemMode.view.held),web?'rocket':'shield')
+    assert.equal(await guest.evaluate(()=>app.itemMode.view.held),'rocket')
     await screenshot(guest,'item-guest')
     await guest.locator('.itemSlot').click()
     await guest.waitForFunction(()=>!app.itemMode.view.held)
-    await host.keyboard.press('g')
+    await host.waitForFunction(()=>app.itemMode.view.incoming>app.friends.link.clock)
+    assert.match(await host.locator('.itemStatus').textContent(),/Tên lửa đang tới/)
+    if(web){
+      await screenshot(host,'rocket-warning')
+      await host.waitForFunction(()=>state.wrecked && state.bodyWear>0 && state.rocketHits===1)
+      await screenshot(host,'rocket-damage')
+      await host.keyboard.press('r')
+      await host.waitForFunction(()=>!state.wrecked && state.bodyWear===0)
+      await guest.evaluate(()=>{state.d=state.entry+230})
+      await host.waitForFunction(()=>app.itemMode.view.leader===1)
+      await host.keyboard.press('g')
+      await guest.waitForFunction(()=>state.wrecked && state.rocketHits===1)
+      assert.equal(await host.evaluate(()=>state.wrecked),false)
+      await guest.keyboard.press('r')
+      await guest.waitForFunction(()=>!state.wrecked && state.bodyWear===0)
+      console.log('Both rocket hits caused repairable damage after a lead change')
+    }else{
+      await host.keyboard.press('g')
+      await host.waitForFunction(()=>app.itemMode.view.event==='blocked')
+      assert.equal(await host.evaluate(()=>state.rocketHits),0)
+      console.log('LAN shield blocked the incoming rocket')
+    }
     await host.waitForFunction(()=>!app.itemMode.view.held)
     console.log('Both drivers received and used items')
   } else assert.equal(await host.locator('.itemSlot').count(),0)

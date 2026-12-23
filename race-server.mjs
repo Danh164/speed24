@@ -22,8 +22,8 @@ export function lanDirectory(rooms){
       room.setup.items===(items===true)&&room.setup.sector===sector&&room.setup.capacity===capacity&&room.players.length<capacity
   })
 }
-export function raceServer(root=dirname(file)){
-  const rooms=new RaceRooms(),ips=addresses()
+export function raceServer(root=dirname(file),rooms=new RaceRooms()){
+  const ips=addresses()
   const online=lanDirectory(rooms)
   return createServer(async(req,res)=>{
     function send(status,mime,data){

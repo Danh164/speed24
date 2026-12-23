@@ -7,12 +7,14 @@ const paths = {
   shield:'<path d="m12 2 8 3v6q-1 8-8 11-7-3-8-11V5zM8 11l3 3 5-6"/>',
   bolt:'<path d="M14 2 4 14h7l-1 8 10-13h-7z"/>',
   mine:'<path d="m12 3 10 17H2zM12 9v5m0 3v.1"/>',
+  rocket:'<path d="M9 15 6 12l6-7c2-2 6-3 10-3 0 4-1 8-3 10l-7 6zM8 10H4l-2 5 5-1m7 2v4l-5 2 1-5M6 18l-3 3"/><circle cx="15.5" cy="8.5" r="2"/>',
   pulse:'<circle cx="12" cy="12" r="2"/><path d="M8 7a6 6 0 0 0 0 10m8-10a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16"/>'
 }
 const icon = id => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+paths[id]+'</svg>'
-const names={boost:'Phản lực',shield:'Khiên',bolt:'Xung điện',mine:'Bẫy từ',pulse:'Sóng âm'}
-const hints={boost:'Tăng tốc tức thì',shield:'Chặn đòn đánh',bolt:'Khóa xe Top 1',mine:'Đặt bẫy trước xe Top 1',pulse:'Làm chậm xe Top 1'}
+const names={boost:'Phản lực',shield:'Khiên',bolt:'Xung điện',mine:'Bẫy từ',pulse:'Sóng âm',rocket:'Tên lửa'}
+const hints={boost:'Tăng tốc tức thì',shield:'Chặn đòn đánh',bolt:'Khóa xe Top 1',mine:'Đặt bẫy trước xe Top 1',pulse:'Làm chậm xe Top 1',rocket:'Bắn hỏng xe Top 1'}
 const messages={boost:'Phản lực!',shield:'Đã bật khiên',bolt:'Đã phóng xung điện',mine:'Đã thả bẫy',pulse:'Đã phát sóng âm',
+  rocket:'Đã phóng tên lửa',rocketHit:'Trúng tên lửa · Xe hỏng',
   boltHit:'Trúng xung điện',mineHit:'Trúng bẫy từ',pulseHit:'Trúng sóng âm',blocked:'Khiên đã chặn đòn',
   noTarget:'Bạn đang dẫn đầu',busy:'Top 1 đang bị khóa',tooLate:'Top 1 đã sát đích'}
 export function itemEntry(){
@@ -20,7 +22,7 @@ export function itemEntry(){
 }
 export function itemSetup(row,adjust,difficulty) {
   return '<div class="stack itemSetup" lang="vi"><div class="itemIntro">'+icon('box')+
-    '<span>Chạy qua hộp dấu hỏi để nhặt một món. Nhấn <b>G</b> hoặc chạm vào món để dùng.</span></div>'+
+    '<span>Hộp dấu hỏi cho đạo cụ ngẫu nhiên ở mọi thứ hạng. Nhấn <b>G</b> hoặc chạm vào món để dùng.</span></div>'+
     row('raceNow','Đua với máy','flag','4,4 km')+adjust('set-difficulty','Độ khó',difficulty)+
     row('item-room','Đua cùng bạn','duo','2–8')+
     '<div class="itemGuide">'+Object.keys(names).map(id=>'<div data-kind="'+id+'">'+icon(id)+'<strong>'+names[id]+'</strong><span>'+hints[id]+'</span></div>').join('')+
@@ -50,6 +52,30 @@ function effect(p,now) {
   return p.slow>now?-1:p.boost>now?1:0
 }
 
+// A count survives dropped frames and later item events. Repairing a vehicle
+// must not replay a hit when the same host snapshot arrives again.
+export function applyRocketHit(car,hits) {
+  if(hits<=(car.rocketHits||0))return
+  car.rocketHits=hits
+  if(car.finished||car.wrecked)return
+  const deltaV=16, mass=car.car.weight
+  const impact={
+    time:car.time,speed:car.vel,point:[0,.55,car.car.bike?.85:1.95],normal:[0,0,1],side:1,
+    force:1,deltaV,closing:deltaV,critical:true,traffic:false,scrape:false,
+    energyJ:.5*mass*deltaV**2,normalImpulse:mass*deltaV,tangentImpulse:0,slipSpeed:0,
+    other:null,otherPoint:null,otherNormal:null,otherDeltaV:0
+  }
+  if(car.notifyContact)car.notifyContact(impact)
+  else{
+    // AI cars use lastImpact for deformation and their own recovery timer.
+    car.lastImpact=impact
+    car.bodyWear+=(1-car.bodyWear)*.65
+    car.wrecked=true
+    car.wreckTime=0
+  }
+  car.vel*=.25
+}
+
 export class ItemMode {
   constructor(app,engine) {
     this.app=app
@@ -64,6 +90,7 @@ export class ItemMode {
   reset() {
     const {state,game}=this.app
     state.itemFx=0
+    state.rocketHits=0
     this.button?.remove()
     this.button=null
     this.view=null
@@ -113,6 +140,7 @@ export class ItemMode {
       }
       const token=p.token
       advanceItems(this.field,seat,car,now,request,this.drivers)
+      if(seat)applyRocketHit(car,p.rocketHits)
       if(p.token!==token)p.think=now+850+Math.random()*1600
       car.itemFx=effect(p,now)
     }
@@ -132,6 +160,7 @@ export class ItemMode {
     this.button.hidden=hidden||!view
     if(hidden){this.scene.hide();return}
     if(!view)return
+    applyRocketHit(state,view.rocketHits)
     state.itemFx=effect(view,now)
     this.scene.update(state,view,now,this.field?0:link.seat)
     if(view.serial!==this.serial){
@@ -150,7 +179,8 @@ export class ItemMode {
     const hint=isAttack(held)?target:held?hints[held]:'Hộp tiếp · '+next
     const key=input.controller?'L3':link?.local&&link.seat===1?'L':'G'
     const trap=view.traps.find(t=>t.target===seat&&t.expires>now&&t.d>=state.d)
-    const warning=view.incoming>now?'⚠ Xung điện đang tới':trap?'⚠ Bẫy từ phía trước':''
+    const warning=view.incoming>now?(view.effects[seat][6]?'⚠ Tên lửa đang tới':'⚠ Xung điện đang tới'):
+      trap?'⚠ Bẫy từ phía trước':''
     const ends=Math.max(view.shield,view.slow,view.boost)
     const active=view.slow>now?'Giảm tốc':view.shield>now?'Khiên':'Phản lực'
     const status=warning||(this.notice&&now<this.until?this.notice:
