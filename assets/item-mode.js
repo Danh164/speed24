@@ -31,6 +31,7 @@ export function splitItems(link){
   const first=link.first.state
   link.field=link.setup.items?createItems(2,first.entry,first.finishAt):null
   link.items=link.field?itemSnapshot(link.field,0):null
+  link.guest.names=link.names
   link.guest.items=link.field?itemSnapshot(link.field,1):null
   link.useItem=0
 }

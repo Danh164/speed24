@@ -82,6 +82,20 @@ async function soloItems() {
   assert.equal(await page.evaluate(()=>state.itemFx),1)
   await screenshot(page,'item-used')
   console.log('Solo pickup, use and boost passed')
+  const leader=await page.evaluate(()=>{
+    state.traffic[0].d=420
+    state.traffic[1].d=640
+    app.itemMode.field.random=()=>.85
+    state.d=330
+    return state.traffic[1].name
+  })
+  await page.waitForFunction(()=>app.itemMode.view?.held==='pulse' && app.itemMode.view.leader===2)
+  assert.equal(await page.locator('.itemSlot small').textContent(),'Top 1 · '+leader)
+  await page.keyboard.press('g')
+  await page.waitForFunction(()=>app.itemMode.field.players[2].slow>0)
+  assert.equal(await page.evaluate(()=>state.traffic[1].itemFx),-1)
+  assert.equal(await page.evaluate(()=>app.itemMode.field.players[1].slow),0)
+  console.log('Solo pulse hit the leading AI driver')
   await page.evaluate(()=>app.restart(0,'drive'))
   assert.equal(await page.locator('.itemSlot').count(),0)
   await page.evaluate(()=>app.menu.show('pause'))
@@ -110,6 +124,19 @@ async function splitRace() {
     await page.keyboard.press('l')
     await page.waitForFunction(()=>app.itemMode.view.shield>0 && app.friends.link.second.itemMode.view.boost>0)
     console.log('P1 and P2 used separate items')
+    await page.evaluate(()=>{
+      const link=app.friends.link
+      link.field.random=()=>.99
+      state.d=state.entry+330
+      link.second.state.d=state.entry+370
+    })
+    await page.waitForFunction(()=>app.itemMode.view?.held==='mine' && app.itemMode.view.leader===1)
+    await page.keyboard.press('g')
+    await page.waitForFunction(()=>app.friends.link.second.itemMode.view?.traps[0]?.target===1)
+    await page.evaluate(()=>{app.friends.link.second.state.d=state.entry+460})
+    await page.waitForFunction(()=>app.friends.link.second.itemMode.view?.slow>0)
+    assert.equal(await page.evaluate(()=>app.itemMode.view.slow),0)
+    console.log('Only the leading split-screen player hit the mine')
   }
   for (const seat of [1,0]) {
     await page.evaluate(seat => {
@@ -229,6 +256,7 @@ async function onlineRace() {
   await crossLine(host)
   await host.locator('.finishWait.atLine').waitFor()
   await guest.locator('.finishWait.onTrack').waitFor()
+  if(items)await guest.waitForFunction(()=>app.itemMode.view?.leader===1)
   assert.equal(await guest.evaluate(() => app.menu.page), '')
   await screenshot(host,'finish-wait')
   await crossLine(guest)
@@ -254,6 +282,11 @@ async function onlineRace() {
     assert.deepEqual(await page.evaluate(() => app.friends.link.cars),[1,0])
     assert.equal(await page.locator('.finishWait').count(),0)
     if(items)await page.waitForFunction(()=>app.itemMode.view?.token===0)
+  }
+  if(items){
+    await guest.waitForFunction(()=>!app.duo.locked)
+    await guest.evaluate(()=>{state.d=state.entry+90})
+    for(const page of [host,guest])await page.waitForFunction(()=>app.itemMode.view?.leader===1 && app.itemMode.view.effects[1][0]>state.entry+80)
   }
   console.log('Wait, ranking, cups, lobby and second round passed')
   if (process.argv.includes('--timeout')) {
