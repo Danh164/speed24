@@ -60,7 +60,9 @@ Mọi người mở cùng phiên bản game và chọn **Đua cùng bạn** ở 
 2. Chọn **Create room** rồi **Copy code** để gửi mã 6 chữ số cho bạn bè. Mọi người nhập hoặc dán mã vào **Join with code** để vào phòng. Bạn cũng có thể gửi **Copy invite link** hoặc cho bạn bè quét QR rồi chọn **Join race**.
 3. Khi có ít nhất 2 người, chủ phòng có thể bấm **Start race**. Phòng đủ người sẽ tự đếm ngược 4 giây. Nếu muốn đua tay đôi ngay khi bạn vào, chọn **Room size → 2 drivers** trước khi tạo phòng.
 4. Sau khi bắt đầu đếm ngược, phòng ngừng nhận người mới. Vị trí trong đoàn đua hiển thị ở góc trên bên trái. Mở menu tạm dừng vẫn tính giờ.
-5. Xe đầu tiên qua vạch đích của chặng đã chọn thắng. Các xe còn lại được xếp theo quãng đường đã đi. Bấm **Race again** để đề nghị đua lại. Vòng mới bắt đầu khi tất cả người còn trong phòng đồng ý.
+5. Khi xe đầu tiên cán đích, mọi người thấy đồng hồ đếm ngược **30 giây**. Thời gian của từng xe dừng khi xe đó về đích. Nếu tất cả người còn đua đã về đích, game hiện kết quả ngay.
+6. Ba tay đua về đích đầu tiên nhận **cúp vàng, bạc, đồng** trên bảng kết quả. Khi hết giờ, xe chưa về đích xếp sau các xe hoàn thành theo quãng đường đã chạy. Xe bỏ cuộc trước khi về đích xếp cuối. Chỉ người hoàn thành mới nhận cúp.
+7. Chọn **Quay lại phòng** để giữ mã phòng, xe và chặng khi chủ phòng còn kết nối. Người khác vẫn có thể xem kết quả. Khi mọi người đã quay lại hoặc rời đi, chủ phòng có thể mời thêm người hoặc bấm **Start race**. Nếu tất cả đều chọn **Đua lại**, lượt mới tự bắt đầu. Chọn **Rời phòng** để thoát.
 
 Bản web dùng [PeerJS](https://peerjs.com/client/getting-started) để kết nối trình duyệt của từng người với chủ phòng. Chủ phòng cần giữ trang game mở suốt cuộc đua. Nếu chủ phòng thoát trên bản web, phòng sẽ đóng. Khi một khách rời đi, các tay đua còn lại vẫn có thể tiếp tục. Chỉ gửi mã phòng cho người bạn muốn mời.
 
@@ -125,7 +127,7 @@ Chọn **Split screen**, chọn xe cho P1 và P2 rồi nhấn **Start race**. Ch
 
 Khi đang chạy, nhấn phanh sẽ ngắt giữ ga. Muốn tăng tốc lại, nhấn tiến một lần nữa. Giữ phanh khi xe đã dừng để lùi. Tạm dừng sẽ ngắt giữ ga. Khi nhấn sửa xe, xe tự giữ ga trở lại.
 
-Nhấn **Esc** để tạm dừng cả hai. Xe về đích trước thắng. Chọn **Race again** để đua lại.
+Nhấn **Esc** để tạm dừng cả hai. Sau khi xe đầu tiên về đích, xe còn lại có tối đa 30 giây trong game để hoàn thành. Chọn **Đua lại** để xuất phát tiếp hoặc **Quay lại phòng** để chọn xe và chặng cho hai người.
 
 ## Chọn mô tô
 

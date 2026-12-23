@@ -70,7 +70,7 @@ export class OnlinePlayers {
     else if (this.menu.busy || !['choose','online'].includes(mode) ||
              !['','pause','match'].includes(this.menu.page)) profile.state = 'busy'
     else if (!this.menu.page) profile.state = 'drive'
-    if (link?.host && !link.local && !link.start && !link.closed && link.cars &&
+    if (link?.host && !link.local && !link.reviewing && !link.start && !link.closed && link.cars &&
         link.cars.length < link.setup.capacity) {
       // Only a deliberate invite sends a code. Pulses keep the invitation alive
       // without disclosing other private rooms to the directory.

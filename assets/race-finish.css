@@ -1,0 +1,66 @@
+.finishWait {
+  position:fixed; z-index:18; left:50%; top:max(11vh,env(safe-area-inset-top),14px);
+  transform:translateX(-50%); pointer-events:none;
+  display:flex; align-items:center; justify-content:space-between; gap:1.35em;
+  width:max-content; max-width:94vw; padding:.6em 1em;
+  background:linear-gradient(105deg,#111d27ed,#09111aeb); border:1px solid #adcad445;
+  box-shadow:0 8px 24px #0004; color:#fcfdfb; font-size:clamp(14px,2.1vh,28px);
+  line-height:1.2; font-variant-numeric:tabular-nums; --timer:#ffc13c;
+}
+.finishWait.atLine {top:25%; padding:1em 1.35em; font-size:clamp(16px,2.6vh,34px)}
+.finishWait.atLine b {color:var(--timer); font-size:1.22em}
+.finishWait small {display:block; margin-top:.42em; color:#d4e0ea}
+.finishWait strong {font-size:1.65em; white-space:nowrap; font-weight:750; font-style:italic}
+.finishWait strong span {font-size:.65em}
+.finishWait i {position:absolute; left:0; bottom:0; height:3px; background:var(--timer); transition:width 1s linear}
+.finishWait.closing {--timer:#ff8759}
+.finishWait.closing strong {color:var(--timer)}
+#overlay.results .scoreBoard {
+  --gold:#ffc548; --silver:#d3e2f0; --bronze:#eda26e;
+  font-size:var(--text); font-variant-numeric:tabular-nums;
+}
+.finishCup {flex:none; width:1.62em; height:1.62em; display:block}
+.cup1 {color:var(--gold)}
+.cup2 {color:var(--silver)}
+.cup3 {color:var(--bronze)}
+.prizeBand {
+  position:relative; display:flex; align-items:center; gap:.92em; flex:none;
+  border-left:3px solid var(--gold); overflow:hidden;
+  background:linear-gradient(104deg,#614929a6,#28374480);
+  padding:.74em .86em; color:#fff;
+}
+.prizeBand:after {
+  content:""; position:absolute; right:-1em; width:28%; height:110%; opacity:.085;
+  background:repeating-conic-gradient(#fff 0 25%, transparent 0 50%) 0 0/1.5em 1.5em;
+  transform:skewX(-19deg); pointer-events:none;
+}
+.prizeBand small {display:block; color:#ffe4a7; letter-spacing:.05em; font-size:.8em}
+.prizeBand strong {display:block; font-weight:750; font-size:1.52em; font-style:italic; margin-top:.09em}
+.prizeBand .finishCup {width:2.86em; height:2.86em; filter:drop-shadow(0 2px 6px #0005)}
+.raceRanks {flex:none; margin:.6em 0 .8em; padding:0; color:#e9f0f6}
+.raceRanks li {
+  display:grid; grid-template-columns:1.1em 1.68em 1fr auto; align-items:center; gap:.58em;
+  padding:.54em .72em; border-bottom:1px solid #d9edff26; border-left:3px solid transparent;
+  line-height:1.2; text-align:left;
+}
+.raceRanks li[aria-current] {border-left-color:#58e0cd; background:#59e4ca12}
+.raceRanks li[aria-current] b {color:#87f2e3}
+.raceRanks li div {min-width:0}
+.raceRanks b,.raceRanks small {display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.raceRanks small {font-size:.78em; margin-top:.13em; color:#bdccd7}
+.raceRanks time {font-weight:550; white-space:nowrap; letter-spacing:.02em; font-size:.94em}
+.raceRank {font-weight:760; font-style:italic; text-align:center}
+@media(max-width:490px),(max-height:520px) {
+  .finishWait {font-size:13px; gap:.68em; padding:.5em .72em; top:18%}
+  .finishWait.atLine {padding:.7em .85em; font-size:14px; top:28%}
+  .raceRanks li {gap:.36em; padding:.47em .38em}
+  .prizeBand {padding:.56em .62em}
+}
+.twoDrivers .finishWait {left:25%; max-width:46vw}
+@media(max-width:940px) {
+  .twoDrivers .finishWait.atLine {font-size:14px; gap:.65em; padding:.75em}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .prizeBand .finishCup {animation:awardIn .46s cubic-bezier(.2,.88,.26,1.25) both}
+  @keyframes awardIn {from{opacity:0;transform:scale(.45) rotate(-14deg)} to{opacity:1;transform:none}}
+}

@@ -54,8 +54,38 @@ async function driver(name, width, height) {
   return page
 }
 const screenshot = (page,name) => process.env.SHOTS ? page.screenshot({path:process.env.SHOTS+'/'+name+'.png'}) : null
-try {
-  browser = await chromium.launch({channel:'chrome', headless:true, args:['--disable-background-networking','--mute-audio','--enable-unsafe-swiftshader']})
+async function splitRace() {
+  const page = await driver('P1',1280,800)
+  await page.locator('[data-action="match"]').click()
+  await page.locator('[data-action="match-split"]').click()
+  await page.locator('[data-action="match-play"]').click()
+  await page.waitForFunction(() => app.friends.link?.second?.state.pair && !app.duo.locked,null,{timeout:90000})
+  for (const seat of [1,0]) {
+    await page.evaluate(seat => {
+      const state = (seat ? app.friends.link.second : app).state
+      state.d = state.finishAt - .1
+      state.vel = 32
+      state.started = true
+    },seat)
+    if (seat) {
+      await page.locator('.finishWait.onTrack').waitFor()
+      await page.frameLocator('#splitView').locator('.finishWait.atLine').waitFor()
+      const card = await page.locator('.finishWait.onTrack').boundingBox()
+      assert.ok(card.x + card.width <= page.viewportSize().width / 2)
+      await screenshot(page,'split-wait')
+    }
+  }
+  await page.locator('.scoreBoard').waitFor()
+  await screenshot(page,'split-results')
+  assert.match(await page.locator('.raceRanks li').first().textContent(),/P2/)
+  assert.match(await page.locator('.prizeBand').textContent(),/P2.*Cúp Vàng/)
+  await page.locator('[data-action="match-lobby"]').click()
+  await page.locator('[data-action="match-play"]').waitFor()
+  assert.equal(await page.locator('#splitView').count(),0)
+  console.log('Split-screen waiting, podium and return passed')
+}
+
+async function onlineRace() {
   const host = await driver('Chủ phòng',1280,800)
   const guest = await driver('Tay đua 2',390,844)
   await host.getByText('2 online').waitFor()
@@ -95,8 +125,63 @@ try {
   await screenshot(host,'room')
   await host.locator('[data-action="match-start"]').click()
   for (const page of [host,guest]) await page.waitForFunction(() => window.app.friends.link?.start && window.app.state.pair?.match)
-  assert.deepEqual(errors,[])
   console.log('Two drivers joined the same room and started')
+  const code = await host.evaluate(() => app.friends.link.code)
+  async function crossLine(page) {
+    await page.waitForFunction(() => !app.duo.locked && state.pair?.match)
+    // Move close to the timing gate. The real driving tick and its finish event
+    // still have to cross the line and send the final network frame.
+    await page.evaluate(() => {
+      state.d = state.finishAt - .1
+      state.vel = 32
+      state.started = true
+    })
+    await page.waitForFunction(() => state.finished)
+  }
+  await crossLine(host)
+  await host.locator('.finishWait.atLine').waitFor()
+  await guest.locator('.finishWait.onTrack').waitFor()
+  assert.equal(await guest.evaluate(() => app.menu.page), '')
+  await screenshot(host,'finish-wait')
+  await crossLine(guest)
+  for (const page of [host,guest]) {
+    await page.locator('.scoreBoard').waitFor()
+    assert.match(await page.locator('.raceRanks li').first().textContent(),/Chủ phòng/)
+    assert.equal(await page.locator('.raceRanks .finishCup').count(),2)
+  }
+  await screenshot(guest,'results-phone')
+  await screenshot(host,'results-desktop')
+  await guest.locator('[data-action="match-lobby"]').click()
+  await guest.locator('#roomNumber').waitFor()
+  assert.equal(await guest.locator('#roomNumber').inputValue(),code)
+  await host.locator('.scoreBoard').waitFor()
+  await host.locator('[data-action="match-lobby"]').click()
+  await host.locator('[data-action="match-start"]').waitFor()
+  assert.equal(await host.locator('#roomNumber').inputValue(),code)
+  await host.locator('[data-action="match-start"]').click()
+  for (const page of [host,guest]) {
+    await page.waitForFunction(() => app.friends.link?.round === 2 && state.pair?.match && !state.finished)
+    assert.equal(await page.locator('.finishWait').count(),0)
+  }
+  console.log('Wait, ranking, cups, lobby and second round passed')
+  if (process.argv.includes('--timeout')) {
+    await crossLine(guest)
+    await host.locator('.finishWait.onTrack').waitFor()
+    await host.locator('.scoreBoard').waitFor({timeout:40000})
+    for (const page of [host,guest]) {
+      await page.locator('.scoreBoard').waitFor()
+      assert.equal(await page.evaluate(() => app.friends.link.result.reason),'timeout')
+      assert.equal(await page.locator('.raceRanks .finishCup').count(),1)
+      assert.match(await page.locator('.raceRanks li').last().textContent(),/Hết giờ/)
+    }
+    console.log('Real 30 second timeout passed')
+  }
+}
+try {
+  browser = await chromium.launch({channel:'chrome', headless:true, args:['--disable-background-networking','--mute-audio','--enable-unsafe-swiftshader']})
+  if (process.argv.includes('--split')) await splitRace()
+  else await onlineRace()
+  assert.deepEqual(errors,[])
 } finally {
   await browser?.close()
   server.close()
