@@ -6,7 +6,20 @@ export const rowSpacing = 210
 export const rowDistance = (start,index) => start + firstRow + index * rowSpacing
 const lanes = [[-12,-8,-4,0,4,8,12],[-10,-6,-2,2,6,10]]
 export const rowLanes = index => lanes[index % 2]
-const live = p => p.active && !p.finished
+const live = p => p.active !== false && !p.finished
+export const isAttack = kind => kind==='bolt'||kind==='mine'||kind==='pulse'
+
+// Use the same standings for all actions in a local tick. Online, the host
+// uses the latest accepted position of every driver and never trusts a target ID.
+function leaderSeat(drivers) {
+  let first=-1
+  for(const [i,driver] of drivers.entries()){
+    if(!live(driver))continue
+    const best=drivers[first]
+    if(!best || driver.d>best.d || driver.d===best.d && (driver.grid??Infinity)<(best.grid??Infinity))first=i
+  }
+  return first
+}
 
 export function createItems(count,start,end,random=Math.random) {
   return {
@@ -24,13 +37,12 @@ function signal(p,event) {
   p.serial++
 }
 
-function reward(field,p) {
-  const racers=field.players.filter(live)
+function reward(field,p,drivers,leading) {
+  const racers=drivers.filter(live)
   const ahead=racers.filter(r=>r.d>p.d).length
-  let choices=ahead===0 ? ['shield','mine','mine','pulse','boost'] :
-    ahead>=racers.length/2 ? ['boost','boost','bolt','bolt','shield','pulse'] :
+  const choices=leading ? ['shield','boost'] :
+    ahead>=racers.length/2 ? ['boost','boost','bolt','bolt','shield','pulse','mine'] :
     itemKinds
-  if(!racers.some(q=>q!==p && Math.abs(q.d-p.d)<=65))choices=choices.filter(k=>k!=='pulse')
   p.held=choices[Math.floor(field.random()*choices.length)]
   p.token++
   signal(p,'pickup')
@@ -48,9 +60,14 @@ function hit(p,now,kind) {
   signal(p,kind+'Hit')
 }
 
-function use(field,p,seat,now) {
+function use(field,p,seat,now,drivers) {
   const kind=p.held
-  const others=field.players.filter(q=>q!==p&&live(q))
+  const first=isAttack(kind)?leaderSeat(drivers):-1
+  if(isAttack(kind) && (first<0||first===seat)){
+    signal(p,'noTarget')
+    return
+  }
+  const target=field.players[first]
   switch(kind){
     case 'boost':
       p.boost=now+2300
@@ -60,32 +77,31 @@ function use(field,p,seat,now) {
       p.shield=now+4300
       p.slow=0
       break
-    case 'bolt': {
-      const target=others.filter(q=>q.d>p.d&&!q.incoming).sort((a,b)=>a.d-b.d)[0]
-      if(!target){signal(p,'noTarget');return}
+    case 'bolt':
+      if(target.incoming){signal(p,'busy');return}
       target.incoming=now+1500
       target.source=seat
       signal(target,'warning')
       break
-    }
-    case 'mine':
+    case 'mine': {
+      const leader=drivers[first]
+      const d=Math.min(field.end-1,leader.d+75)
+      if(d<=leader.d){signal(p,'tooLate');return}
       field.traps=field.traps.filter(t=>t.owner!==seat)
-      field.traps.push({d:Math.max(field.start,p.d-4),l:p.l,owner:seat,expires:now+14000})
-      break
-    case 'pulse': {
-      const nearby=others.filter(q=>Math.hypot(q.d-p.d,q.l-p.l)<=65)
-      if(!nearby.length){signal(p,'tooFar');return}
-      p.wave=now+750
-      for(const q of nearby)hit(q,now,'pulse')
+      field.traps.push({d,l:leader.l,owner:seat,target:first,expires:now+14000})
       break
     }
+    case 'pulse':
+      target.wave=now+750
+      hit(target,now,'pulse')
+      break
     default:return
   }
   p.held=''
   signal(p,kind)
 }
 
-export function advanceItems(field,seat,car,now,request) {
+export function advanceItems(field,seat,car,now,request,drivers=field.players) {
   const p=field.players[seat]
   if(!p||!Number.isFinite(car.d)||!Number.isFinite(car.l)||Math.abs(car.l)>17)return
   const d=p.d, l=p.seen?p.l:car.l
@@ -99,53 +115,51 @@ export function advanceItems(field,seat,car,now,request) {
     p.incoming=0
     hit(p,now,'bolt')
   }
-  if(p.held&&request===p.token&&!car.wrecked)use(field,p,seat,now)
+  if(p.held&&request===p.token&&!car.wrecked)use(field,p,seat,now,drivers)
   const ground=!(car.lift>2.6||car.wrecked)
   const laneAt=x=>l+(p.l-l)*(x-d)/(p.d-d)
   for(let i=field.traps.length-1;i>=0;i--){
     const trap=field.traps[i]
-    if(trap.expires<=now)field.traps.splice(i,1)
-    else if(ground&&trap.owner!==seat&&d<trap.d&&trap.d<=p.d&&Math.abs(laneAt(trap.d)-trap.l)<=2.4){
+    if(trap.expires<=now||!live(drivers[trap.target]))field.traps.splice(i,1)
+    else if(trap.target===seat&&d<trap.d&&trap.d<=p.d){
       field.traps.splice(i,1)
-      hit(p,now,'mine')
+      if(ground&&Math.abs(laneAt(trap.d)-trap.l)<=2.4)hit(p,now,'mine')
     }
   }
   while(rowDistance(field.start,p.next)<=p.d && rowDistance(field.start,p.next)<field.end-70) {
     const row=p.next++, x=rowDistance(field.start,row)
     if(!ground||x<=d)continue
-    // A held attack without a target can be exchanged at the next gate.
-    if(p.held){
-      const rivals=field.players.filter(q=>q!==p&&live(q))
-      const exchange=p.held==='bolt'&&!rivals.some(q=>q.d>p.d) ||
-        p.held==='pulse'&&!rivals.some(q=>Math.hypot(q.d-p.d,q.l-p.l)<=65)
-      if(!exchange)continue
-    }
+    const leading=leaderSeat(drivers)===seat
+    if(p.held&&!(leading&&isAttack(p.held)))continue
     const center=laneAt(x)
-    if(rowLanes(row).some(lane=>Math.abs(lane-center)<=2.05))reward(field,p)
+    if(rowLanes(row).some(lane=>Math.abs(lane-center)<=2.05))reward(field,p,drivers,leading)
   }
 }
 
 // Send each driver only their own inventory. Other racers' visible effects
 // and deployed traps use the host clock, shared with the start countdown.
-export function itemSnapshot(field,seat) {
+export function itemSnapshot(field,seat,drivers=field.players) {
   const p=field.players[seat]
   return {
     held:p.held,token:p.token,next:p.next,event:p.event,serial:p.serial,
     slow:p.slow,boost:p.boost,shield:p.shield,incoming:p.incoming,
-    traps:field.traps.slice(),
+    leader:leaderSeat(drivers),
+    traps:field.traps.filter(t=>t.target===seat||t.owner===seat),
     effects:field.players.map(q=>[q.d,q.l,q.shield,q.wave,q.incoming,q.source])
   }
 }
 
 export function validItems(view,count) {
-  if(!view || !(view.held===''||itemKinds.includes(view.held)) ||
+  if(!view || !Number.isInteger(view.leader) || view.leader < -1 || view.leader >= count ||
+    !(view.held===''||itemKinds.includes(view.held)) ||
     ![view.token,view.next,view.serial].every(n=>Number.isInteger(n)&&n>=0&&n<100000) ||
     ![view.slow,view.boost,view.shield,view.incoming].every(Number.isFinite))return false
   const validPoint=(d,l)=>Number.isFinite(d)&&d>=0&&d<=24000&&Number.isFinite(l)&&Math.abs(l)<=17
   return Array.isArray(view.effects)&&view.effects.length===count&&
     view.effects.every(e=>Array.isArray(e)&&e.length===6&&e.every(Number.isFinite)&&validPoint(e[0],e[1]))&&
     Array.isArray(view.traps)&&view.traps.length<=count&&
-    view.traps.every(t=>t&&validPoint(t.d,t.l)&&Number.isFinite(t.expires))
+    view.traps.every(t=>t&&validPoint(t.d,t.l)&&Number.isFinite(t.expires)&&
+      Number.isInteger(t.target)&&t.target>=0&&t.target<count)
 }
 
 export function itemForce(car,dt) {

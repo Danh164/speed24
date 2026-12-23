@@ -45,7 +45,9 @@ Nhấn **R** hoặc chọn **Repair** để trở lại xe ngay. Nếu chờ, ga
 
 Từ màn hình chính chọn **Đua đạo cụ**. Chọn **Đua với máy** để chạy chặng 4,4 km với 5 đối thủ, hoặc **Đua cùng bạn** để mở phần tạo phòng cho 2–8 người. Bạn cũng có thể đổi **Chế độ** trong phần tạo phòng hoặc trong **Split screen**. Chọn **Đua tốc độ** để chơi theo luật thường.
 
-Lái xe qua hộp dấu hỏi màu xanh. Hàng hộp đầu tiên cách vạch xuất phát 115 m, các hàng sau cách nhau 210 m. Mỗi xe có một ô đạo cụ và có thể nhặt một món mỗi hàng, kể cả khi xe khác đã đi qua. Chạy lùi qua hàng cũ không cho thêm món. Nếu Xung điện hoặc Sóng âm không còn mục tiêu hợp lệ, đi qua hộp tiếp theo để đổi món.
+Lái xe qua hộp dấu hỏi màu xanh. Hàng hộp đầu tiên cách vạch xuất phát 115 m, các hàng sau cách nhau 210 m. Mỗi xe có một ô đạo cụ và có thể nhặt một món mỗi hàng, kể cả khi xe khác đã đi qua. Chạy lùi qua hàng cũ không cho thêm món. Khi cầm đạo cụ tấn công, ô đồ hiển thị người đang dẫn đầu trong số các xe còn đua. Mục tiêu được khóa lúc bấm dùng, kể cả khi thứ hạng thay đổi sau đó.
+
+Nếu bạn đang dẫn đầu, bạn chỉ nhặt được Khiên hoặc Phản lực. Nếu vượt lên Top 1 khi đã cầm món tấn công, bạn có thể giữ món đó đến khi bị vượt hoặc đi qua hộp mới để đổi món.
 
 Nhấn **G**, nhấn cần trái **L3** trên tay cầm hoặc chạm vào ô đạo cụ để dùng. Khi chia màn hình, P1 dùng **G**, P2 dùng **L**. Đạo cụ không tiêu hao hay nạp bình nitro. Drift vẫn là cách tích nộ.
 
@@ -53,9 +55,9 @@ Nhấn **G**, nhấn cần trái **L3** trên tay cầm hoặc chạm vào ô đ
 | --- | --- |
 | Phản lực | Tăng tốc trong 2,3 giây và xóa hiệu ứng giảm tốc. |
 | Khiên | Xóa hiệu ứng giảm tốc và chặn đòn trong 4,3 giây. |
-| Xung điện | Nhắm xe gần nhất phía trước. Đối thủ có 1,5 giây để bật khiên sau cảnh báo. |
-| Bẫy từ | Đặt một bẫy sau xe trong 14 giây. Né sang bên hoặc bật khiên để tránh bị giảm tốc. |
-| Sóng âm | Làm chậm các đối thủ trong bán kính 65 m. |
+| Xung điện | Nhắm xe Top 1 dù ở xa. Đối thủ có 1,5 giây để bật khiên sau cảnh báo. |
+| Bẫy từ | Đặt bẫy trước xe Top 1 tối đa 75 m. Bẫy tồn tại 14 giây và chỉ tác động lên xe đã bị khóa. Có thể né sang bên hoặc bật khiên. |
+| Sóng âm | Làm chậm riêng xe Top 1 trong 1,1 giây ở mọi khoảng cách. |
 
 Xe phía sau có nhiều cơ hội nhặt Phản lực và Xung điện hơn. Mỗi lượt đua mới bắt đầu với ô đạo cụ trống.
 

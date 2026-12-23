@@ -39,7 +39,7 @@
 .itemSlot .itemIcon svg {width:1.9em;height:1.9em;filter:drop-shadow(0 0 6px currentColor);transform:skew(8deg)}
 .itemText {display:grid;gap:.18em}
 .itemText b {font-weight:780;font-style:italic;font-size:1.16em;color:var(--power)}
-.itemText small {color:#d5e2ee;white-space:nowrap}
+.itemText small {color:#d5e2ee;white-space:nowrap;max-width:15em;overflow:hidden;text-overflow:ellipsis}
 .itemSlot kbd {border:1px solid currentColor;padding:.25em .48em;border-radius:4px;font-weight:650;font-size:.85em}
 .itemSlot:not([data-kind=box]):active {transform:scale(.96)}
 .itemStatus {position:absolute;top:calc(100% + 5px);left:-3px;padding:.48em .74em;white-space:nowrap;background:#10202ded;color:var(--power);font-weight:650}

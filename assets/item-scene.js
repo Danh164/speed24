@@ -118,7 +118,7 @@ export class ItemScene {
         this.put('shield',x,l,.28,5.5,t*1.4)
         this.put('shield',x,l,1.08+.36*Math.sin(t*5),4.7,-t*2)
       }
-      if(wave>now)this.put('wave',x,l,.54,4+(1-(wave-now)/750)*112,t)
+      if(wave>now)this.put('wave',x,l,.54,4+(1-(wave-now)/750)*10,t)
       if(incoming>now&&view.effects[source]){
         const src=view.effects[source], u=Math.max(0,1-(incoming-now)/1500)
         const pos=src[0]+(x-src[0])*u

@@ -1,4 +1,4 @@
-import {createItems,advanceItems,itemSnapshot,rowDistance} from './item-race.js'
+import {isAttack,createItems,advanceItems,itemSnapshot,rowDistance} from './item-race.js'
 import {ItemScene} from './item-scene.js'
 
 const paths = {
@@ -11,10 +11,10 @@ const paths = {
 }
 const icon = id => '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">'+paths[id]+'</svg>'
 const names={boost:'Phản lực',shield:'Khiên',bolt:'Xung điện',mine:'Bẫy từ',pulse:'Sóng âm'}
-const hints={boost:'Tăng tốc tức thì',shield:'Chặn đòn đánh',bolt:'Đánh xe phía trước',mine:'Thả bẫy phía sau',pulse:'Làm chậm xe trong 65 m'}
+const hints={boost:'Tăng tốc tức thì',shield:'Chặn đòn đánh',bolt:'Khóa xe Top 1',mine:'Đặt bẫy trước xe Top 1',pulse:'Làm chậm xe Top 1'}
 const messages={boost:'Phản lực!',shield:'Đã bật khiên',bolt:'Đã phóng xung điện',mine:'Đã thả bẫy',pulse:'Đã phát sóng âm',
   boltHit:'Trúng xung điện',mineHit:'Trúng bẫy từ',pulseHit:'Trúng sóng âm',blocked:'Khiên đã chặn đòn',
-  noTarget:'Chưa có mục tiêu phía trước',tooFar:'Chưa có xe trong 65 m'}
+  noTarget:'Bạn đang dẫn đầu',busy:'Top 1 đang bị khóa',tooLate:'Top 1 đã sát đích'}
 export function itemEntry(){
   return '<button class="row itemEntry" data-action="items">'+icon('box')+'<span>Đua đạo cụ</span><span class="end">AI · 2–8</span></button>'
 }
@@ -37,11 +37,12 @@ export function splitItems(link){
 export function runSplitItems(link) {
   if(!link.field || link.clock<link.start || link.first.menu.page)return
   const slots=[link,link.guest]
-  for(const [i,app] of [link.first,link.second].entries()){
-    advanceItems(link.field,i,app.state,link.clock,slots[i].useItem)
+  const drivers=[link.first.state,link.second.state]
+  for(const [i,car] of drivers.entries()){
+    advanceItems(link.field,i,car,link.clock,slots[i].useItem,drivers)
     slots[i].useItem=0
   }
-  for(const [i,slot] of slots.entries())slot.items=itemSnapshot(link.field,i)
+  for(const [i,slot] of slots.entries())slot.items=itemSnapshot(link.field,i,drivers)
 }
 
 function effect(p,now) {
@@ -110,12 +111,12 @@ export class ItemMode {
         if(request)p.think=now+1100
       }
       const token=p.token
-      advanceItems(this.field,seat,car,now,request)
+      advanceItems(this.field,seat,car,now,request,this.drivers)
       if(p.token!==token)p.think=now+850+Math.random()*1600
       car.itemFx=effect(p,now)
     }
     this.request=0
-    this.view=itemSnapshot(this.field,0)
+    this.view=itemSnapshot(this.field,0,this.drivers)
   }
 
   update() {
@@ -142,20 +143,25 @@ export class ItemMode {
     const meters=rowDistance(state.entry,view.next)-state.d
     const next=meters+state.d>=state.finishAt-70?'Cuối chặng':Math.max(0,Math.ceil(meters/5)*5)+' m'
     const label=held?names[held]:'Đạo cụ'
-    const hint=held?hints[held]:'Hộp tiếp · '+next
+    const seat=this.field?0:link.seat
+    const name=this.field?this.drivers[view.leader]?.name:link.names?.[view.leader]
+    const target=seat===view.leader?'Bạn đang dẫn đầu':view.leader<0?'Chưa có mục tiêu':'Top 1 · '+(name||'P'+(view.leader+1))
+    const hint=isAttack(held)?target:held?hints[held]:'Hộp tiếp · '+next
     const key=input.controller?'L3':link?.local&&link.seat===1?'L':'G'
-    const warning=view.incoming>now
+    const trap=view.traps.find(t=>t.target===seat&&t.expires>now&&t.d>=state.d)
+    const warning=view.incoming>now?'⚠ Xung điện đang tới':trap?'⚠ Bẫy từ phía trước':''
     const ends=Math.max(view.shield,view.slow,view.boost)
     const active=view.slow>now?'Giảm tốc':view.shield>now?'Khiên':'Phản lực'
-    const status=warning?'⚠ Xung điện đang tới':this.notice&&now<this.until?this.notice:
-      ends>now?active+' · '+((ends-now)/1000).toFixed(1)+' s':''
+    const status=warning||(this.notice&&now<this.until?this.notice:
+      ends>now?active+' · '+((ends-now)/1000).toFixed(1)+' s':'')
     const signature=[type,hint,key,status,warning,view.slow>now].join('/')
     if(this.key===signature)return
     this.key=signature
     this.button.dataset.kind=type
-    this.button.classList.toggle('danger',warning||view.slow>now)
-    this.button.setAttribute('aria-label',held?'Dùng '+label:hint)
-    this.button.innerHTML='<span class="itemIcon">'+icon(type)+'</span><span class="itemText"><b>'+label+'</b><small>'+hint+
-      '</small></span>'+(held?'<kbd>'+key+'</kbd>':'')+(status?'<span class="itemStatus" role="status">'+status+'</span>':'')
+    this.button.classList.toggle('danger',!!warning||view.slow>now)
+    this.button.setAttribute('aria-label',held?'Dùng '+label+' · '+hint:hint)
+    this.button.innerHTML='<span class="itemIcon">'+icon(type)+'</span><span class="itemText"><b>'+label+'</b><small></small></span>'+
+      (held?'<kbd>'+key+'</kbd>':'')+(status?'<span class="itemStatus" role="status">'+status+'</span>':'')
+    this.button.querySelector('small').textContent=hint
   }
 }

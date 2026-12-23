@@ -40,7 +40,7 @@ export async function eightDrivers(page, screenshot) {
               if (!state.pair) return
               const pair = this.sim ??= new state.pair.constructor(link.seat,link.cars)
               const driver = Object.create(state)
-              Object.assign(driver,{l, d:this.done?state.finishAt:link.setup.sector*STAGE, finished:!!this.done})
+              Object.assign(driver,{l, d:this.done?state.finishAt:link.setup.sector*STAGE+(this.offset||0), finished:!!this.done})
               return pair.frame(driver,app.prefs,link.clock,false)
             }
           }
@@ -64,6 +64,27 @@ export async function eightDrivers(page, screenshot) {
   console.log('Seven invitations accepted, eight drivers on the grid',positions)
   await screenshot(page,'eight-start')
   await page.waitForFunction(() => !app.duo.locked)
+  if(process.argv.includes('--items') && process.argv.includes('--web')){
+    await page.evaluate(()=>{
+      const link=app.friends.link
+      link.online.rooms.rooms.get(link.code).items.random=()=>.45
+      for(const guest of guests)guest.offset=200+guest.link.seat*10
+    })
+    await page.waitForFunction(()=>app.itemMode.view?.leader===7 && app.itemMode.view.effects.slice(1).every(e=>e[0]>=state.entry+200))
+    await page.evaluate(()=>{state.d=state.entry+120})
+    await page.waitForFunction(()=>app.itemMode.view?.held==='bolt')
+    const hint=page.locator('.itemSlot small')
+    assert.equal(await hint.textContent(),'Top 1 · '+await page.evaluate(()=>app.friends.link.names[7]))
+    await page.evaluate(()=>{guests.find(g=>g.link.seat===3).offset=300})
+    await page.waitForFunction(()=>app.itemMode.view?.leader===3)
+    assert.equal(await hint.textContent(),'Top 1 · '+await page.evaluate(()=>app.friends.link.names[3]))
+    await screenshot(page,'eight-target')
+    await page.keyboard.press('g')
+    await page.waitForFunction(()=>app.itemMode.view?.effects[3][4]>0)
+    assert.deepEqual(await page.evaluate(()=>app.itemMode.view.effects.flatMap((e,i)=>e[4]?[i]:[])),[3])
+    await page.waitForFunction(()=>guests.find(g=>g.link.seat===3).link.items?.slow>0)
+    console.log('Only the new leader received the bolt in an eight-player race')
+  }
   await page.evaluate(() => {
     for (const guest of guests) guest.done=true
     state.d=state.finishAt-.1
