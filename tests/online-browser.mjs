@@ -1,0 +1,103 @@
+// Run with Playwright installed and Chrome available: node tests/online-browser.mjs
+import {once} from 'node:events'
+import {strict as assert} from 'node:assert'
+import {raceServer} from '../race-server.mjs'
+
+const {chromium} = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const server = raceServer()
+server.listen(0,'127.0.0.1')
+await once(server,'listening')
+const url = 'http://127.0.0.1:' + server.address().port
+const web = process.argv.includes('--web')
+const errors = []
+const sockets = new Map()
+
+// Exercise real PeerJS data channels between the two browsers. Replace only
+// the public signalling server and keep ICE candidates on the local machine.
+async function staticSite(page) {
+  await page.addInitScript(() => {
+    window.RTCPeerConnection = class extends RTCPeerConnection {
+      constructor(config) { super({...config, iceServers:[]}) }
+    }
+  })
+  await page.routeWebSocket('**/*', socket => {
+    const id = new URL(socket.url()).searchParams.get('id')
+    if (!id || sockets.has(id)) return socket.send(JSON.stringify({type:'ID-TAKEN'}))
+    sockets.set(id, socket)
+    socket.onClose(() => sockets.delete(id))
+    socket.onMessage(frame => {
+      const {type, dst, payload} = JSON.parse(frame)
+      if (dst) sockets.get(dst)?.send(JSON.stringify({type, src:id, payload}))
+    })
+    socket.send(JSON.stringify({type:'OPEN'}))
+  })
+  await page.route(url+'/?diagnostics', async route => {
+    const response = await route.fetch()
+    const body = (await response.text()).replace(/<meta name="speed24-lan"[^>]*>/,'')
+    await route.fulfill({response, body})
+  })
+}
+let browser
+async function driver(name, width, height) {
+  const page = await browser.newPage({viewport:{width,height}})
+  page.setDefaultTimeout(30000)
+  page.on('pageerror', e => { errors.push(e.message); console.error(e.message) })
+  page.on('console', m => { if (m.type() === 'error') console.error(m.text().slice(0,180)) })
+  await page.route('**/*', route => route.request().url().startsWith(url+'/') ? route.continue() : route.abort())
+  if (web) await staticSite(page)
+  await page.goto(url+'/?diagnostics')
+  await page.locator('#driverName').fill(name,{timeout:90000})
+  await page.locator('.launchDrive').click()
+  await page.locator('.onlineEntry').waitFor()
+  assert.equal(await page.evaluate(() => !window.app.friends.lan), web)
+  console.log(name, 'entered', web ? 'WebRTC' : 'LAN')
+  return page
+}
+const screenshot = (page,name) => process.env.SHOTS ? page.screenshot({path:process.env.SHOTS+'/'+name+'.png'}) : null
+try {
+  browser = await chromium.launch({channel:'chrome', headless:true, args:['--disable-background-networking','--mute-audio','--enable-unsafe-swiftshader']})
+  const host = await driver('Chủ phòng',1280,800)
+  const guest = await driver('Tay đua 2',390,844)
+  await host.getByText('2 online').waitFor()
+  await screenshot(guest,'home')
+  console.log('Two drivers online')
+  await guest.locator('[data-action="match"]').click()
+  await guest.locator('[data-action="match-online"]').click()
+  await guest.locator('[data-action="match-online-toggle"]').click()
+  await host.getByText('1 online').waitFor()
+  await guest.locator('[data-action="match-online-toggle"]').click()
+  await host.getByText('2 online').waitFor()
+  await guest.keyboard.press('Escape')
+  await guest.keyboard.press('Escape')
+  await guest.locator('.onlineEntry').waitFor()
+  console.log('Hide, show and return to home')
+  await host.locator('.onlineEntry').click()
+  const invite = host.locator('button.onlinePlayer').filter({hasText:'Tay đua 2'})
+  await invite.waitFor()
+  await screenshot(host,'drivers')
+  await invite.click()
+  await host.locator('#roomNumber').waitFor()
+  await guest.locator('#raceOffer').waitFor()
+  assert.match(await guest.locator('#raceOffer').innerText(),/Chủ phòng/)
+  assert.equal(await host.evaluate(() => window.app.online.profile().room), undefined)
+  assert.equal(await guest.evaluate(() => window.app.online.data.inbox[0].code), undefined)
+  await screenshot(guest,'offer')
+  await guest.locator('[data-reply=decline]').click()
+  await host.locator('[data-action="match-online"]').click()
+  await host.getByText('Đã từ chối',{exact:true}).waitFor()
+  console.log('Invite declined')
+  await invite.click()
+  await guest.locator('[data-reply=accept]').click()
+  await guest.locator('#roomNumber').waitFor()
+  await host.locator('[data-action="match-online-back"]').click()
+  assert.equal(await guest.locator('#roomNumber').inputValue(),await host.locator('#roomNumber').inputValue())
+  await host.locator('[data-action="match-start"]').waitFor()
+  await screenshot(host,'room')
+  await host.locator('[data-action="match-start"]').click()
+  for (const page of [host,guest]) await page.waitForFunction(() => window.app.friends.link?.start && window.app.state.pair?.match)
+  assert.deepEqual(errors,[])
+  console.log('Two drivers joined the same room and started')
+} finally {
+  await browser?.close()
+  server.close()
+}

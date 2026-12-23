@@ -4,7 +4,8 @@ import {readFile} from 'node:fs/promises'
 import {networkInterfaces} from 'node:os'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {RaceRooms} from './race-room.mjs'
+import {RaceRooms,driverName,grace} from './race-room.mjs'
+import {RaceDirectory,validId} from './assets/online-directory.js'
 
 const types={js:'text/javascript',css:'text/css',webp:'image/webp',png:'image/png',
   mp3:'audio/mpeg',bin:'application/octet-stream',car:'application/octet-stream'}
@@ -12,8 +13,18 @@ const file=fileURLToPath(import.meta.url)
 function addresses(){
   return Object.values(networkInterfaces()).flat().filter(a=>a?.family==='IPv4'&&!a.internal).map(a=>a.address)
 }
+export function lanDirectory(rooms){
+  return new RaceDirectory(driverName,({code,proof,sector,capacity},now)=>{
+    const room=rooms.rooms.get(code)
+    if(!room||room.start||room.expires<=now)return false
+    const host=room.players[0]
+    return host.key===proof&&host.active&&now-host.seen<=grace&&
+      room.setup.sector===sector&&room.setup.capacity===capacity&&room.players.length<capacity
+  })
+}
 export function raceServer(root=dirname(file)){
   const rooms=new RaceRooms(),ips=addresses()
+  const online=lanDirectory(rooms)
   return createServer(async(req,res)=>{
     function send(status,mime,data){
       res.writeHead(status,{'Content-Type':mime,'X-Content-Type-Options':'nosniff','Cache-Control':'no-cache'})
@@ -22,14 +33,17 @@ export function raceServer(root=dirname(file)){
     const fail=()=>send(404,'text/plain','Unavailable')
     try{
       const path=req.url.split('?')[0]
-      if(path==='/api/race'&&req.method==='POST'){
+      if((path==='/api/race'||path==='/api/online')&&req.method==='POST'){
         if(req.headers.origin!=='http://'+req.headers.host||req.headers['content-type']!=='application/json')return fail()
+        req.setEncoding('utf8')
         let body=''
         for await(const chunk of req){
           body+=chunk
           if(body.length>12288)return send(413,'text/plain','Too large')
         }
-        const row=rooms.handle(JSON.parse(body))
+        const msg=JSON.parse(body)
+        if(path==='/api/online'&&!validId(msg?.session))return fail()
+        const row=path==='/api/online'?online.handle(msg.session,msg):rooms.handle(msg)
         return send(200,'application/json',JSON.stringify(row))
       }
       if(req.method!=='GET'&&req.method!=='HEAD')return fail()

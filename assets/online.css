@@ -1,0 +1,78 @@
+.driverForm label.onlineOption {
+  display:flex; gap:.65em; align-items:center; margin:0; padding:0; min-height:26px;
+  font-size:max(13px,.88em); font-weight:500; letter-spacing:0; color:#eff5fa;
+  transform:none; cursor:pointer;
+}
+#showOnline { accent-color:#ffc333; width:1.18em; height:1.18em; margin:0; flex:none }
+.driverForm .onlineOption + .launchDrive { margin-top:.25em }
+.startStage .onlineEntry {
+  margin-left:auto; display:flex; align-items:center; justify-content:center; gap:.55em;
+  min-height:40px; padding:.55em .88em; background:#0c1722dc; border:1px solid #e4f5ff52;
+  font-size:clamp(14px,min(1.31vw,2.14vh),28px); font-weight:600; flex:none;
+}
+.startStage .onlineEntry:hover,.startStage .onlineEntry:focus-visible,#raceOffer button:focus-visible {
+  border-color:#ffca56; outline:2px solid #ffca56; outline-offset:2px;
+}
+.onlineEntry svg { width:1.35em; height:1.35em }
+.onlineCount { display:inline-flex; gap:.55em; align-items:center; white-space:nowrap }
+.onlineCount:before {
+  content:""; width:.52em; height:.52em; border-radius:50%; background:#93a1ac;
+}
+.onlineCount[data-phase=online]:before { background:#59edb4; box-shadow:0 0 .68em #44edaf99 }
+.onlineCount[data-phase=connecting]:before { background:#ffc040 }
+#overlay.match .onlineList {
+  --line:#e6f6ff27; font-size:var(--text); color:#f5f8fa;
+}
+.onlineSummary,.onlineIntro,.onlineEmpty { padding:0 .76em }
+.onlineSummary {
+  display:flex; align-items:center; justify-content:space-between; font-weight:650; color:#ffd167;
+}
+.onlineSummary span:last-child,.offerTitle {
+  font-size:.76em; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+}
+.onlineIntro,.onlineEmpty { color:#c3d0da; line-height:1.45; font-size:.9em; margin:.55em 0 1em }
+.onlineEmpty { margin:1.2em 0 }
+#overlay.match .panel .onlineList .onlinePlayer {
+  display:flex; align-items:center; gap:.85em; min-height:max(60px,3.95em); flex:none;
+  padding:.5em .85em; border-bottom:1px solid var(--line); font-size:1em;
+}
+.onlinePlayer.inactive { border-left:3px solid transparent; color:#cfd9e1 }
+.driverInitial {
+  display:grid; place-items:center; width:2.15em; height:2.15em; flex:none;
+  border:1px solid #cddbe442; background:#253649; color:#f2f7fb; font-weight:700; font-style:italic;
+}
+.driverInfo { display:grid; gap:.15em; min-width:0; flex:1; line-height:1.25 }
+.driverInfo b,.driverInfo small { white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+.driverInfo b { font-weight:600 }
+.driverInfo small { font-size:.8em; opacity:.84 }
+.inviteLabel { flex:none; white-space:nowrap; font-size:.86em; font-weight:550 }
+button .inviteLabel { padding:.42em .82em; background:#ffc033; color:#191a1b; font-weight:700 }
+#raceOffer,.onlineMessage {
+  position:fixed; right:max(2.4vw,env(safe-area-inset-right),14px); z-index:150;
+  top:max(9vh,env(safe-area-inset-top),14px); width:min(355px,100vw - 28px);
+  background:linear-gradient(118deg,#1b2c3a,#0b141cee); box-shadow:0 12px 42px #0008;
+  border:1px solid #ffffff38; border-left:3px solid #ffc033;
+  padding:17px 19px; color:#fcfcfa; font-size:17px; line-height:1.3; text-align:left;
+}
+.onlineMessage { top:auto; bottom:max(10vh,env(safe-area-inset-bottom)); pointer-events:none }
+.offerTitle { display:flex; gap:.7em; align-items:center; color:#ffc741; margin-bottom:.72em }
+#raceOffer strong { font-size:1.16em; overflow-wrap:anywhere }
+#raceOffer p { color:#c3d0da; margin:.28em 0 .92em }
+.offerButtons { display:flex; gap:.6em }
+.offerButtons button {
+  display:flex; align-items:center; justify-content:center; flex:1; gap:.55em;
+  min-height:43px; border:1px solid #ffffff45; font-weight:600;
+}
+.offerButtons button:last-child { background:#ffc033; color:#161d23 }
+.offerButtons button:hover { filter:brightness(1.15); border-color:white }
+@media(max-width:790px),(max-height:520px) {
+  .startStage .onlineEntry { font-size:12px; min-height:34px; padding:.48em .64em }
+  .startStage .onlineEntry svg,.home .startID svg { display:none }
+  .home .startID { min-width:0; max-width:31% }
+  #overlay.match .panel .onlineList .onlinePlayer { padding-inline:.5em; gap:.55em }
+}
+@media(max-width:420px) {
+  .startStage .stageHead.panel { gap:6px }
+  .home .stageHead.panel .brand { font-size:min(4.35vw,18px) }
+  .home .stageHead.panel .signature { display:none }
+}

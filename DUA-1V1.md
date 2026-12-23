@@ -41,6 +41,17 @@ Khi lái mô tô, ván trượt, scooter hoặc BMX, cú tông mạnh vào xe kh
 
 Nhấn **R** hoặc chọn **Repair** để trở lại xe ngay. Nếu chờ, game sẽ tự đưa người lái và xe trở lại đường sau 4,8 giây trong game. Khi bật quay chậm lúc va chạm, thời gian chờ thực tế có thể dài hơn.
 
+## Mời người chơi online
+
+Khi vào game, để dấu chọn **Hiện tên và xe online để nhận lời mời**. Bấm **Online** cạnh tên trên màn hình chính hoặc mở **Đua cùng bạn → Người chơi online**. Số online tính cả bạn. Danh sách hiển thị tên, xe và trạng thái của từng tay đua.
+
+- Chọn **+ Mời** cạnh một người đang sẵn sàng hoặc đang lái tự do. Game tự tạo phòng theo chặng và số chỗ hiện tại. Muốn đổi trước khi mời, chọn **Thiết lập phòng**.
+- Nếu đã tạo phòng, chủ phòng chọn **Mời người chơi**. Bấm **Về phòng đua** để xem ai đã vào hoặc bắt đầu đua.
+- Người nhận có 35 giây để chọn **Vào phòng** hoặc **Từ chối**. Lời mời mất hiệu lực khi phòng đóng, đủ người hoặc bắt đầu đua.
+- Dùng **Ẩn online** để rời danh sách và ngừng nhận lời mời. Game nhớ lựa chọn này trên trình duyệt. Bạn vẫn có thể tham gia bằng mã, liên kết hoặc QR.
+
+Bản LAN hiển thị người chơi cùng máy chủ. Trên bản web, hãy mở cùng địa chỉ game. Một trình duyệt trong nhóm tạm giữ danh sách và chuyển tiếp lời mời qua PeerJS, bao gồm mã phòng khi bạn gửi lời mời. Nếu trình duyệt này đóng, game tự kết nối lại và bạn có thể cần mời lại. Khi danh sách mất kết nối, bạn vẫn có thể thử vào phòng bằng mã.
+
 ## Phòng đua từ 2 đến 6 người
 
 Mọi người mở cùng phiên bản game và chọn **Đua cùng bạn** ở màn hình chính. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng rồi chọn **Race friends**. Chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
@@ -159,6 +170,6 @@ Khi chia màn hình, tay cầm thứ nhất điều khiển P1 và tay cầm th�
 
 ## Chơi qua mạng nội bộ khi không có Internet
 
-Trên một máy tính có Node.js, chạy `node race-server.mjs` trong thư mục chứa `index.html`. Tất cả thiết bị mở cùng địa chỉ Wi-Fi mà Terminal in ra, ví dụ `http://192.168.1.10:8080`, rồi tạo phòng và nhập mã như trên.
+Trên một máy tính có Node.js, chạy `node race-server.mjs` trong thư mục chứa `index.html`. Tất cả thiết bị mở cùng địa chỉ Wi-Fi mà Terminal in ra, ví dụ `http://192.168.1.10:8080`, rồi mời nhau qua danh sách online hoặc dùng mã phòng.
 
 Phòng nội bộ chỉ dùng được trên cùng máy chủ. Địa chỉ `127.0.0.1` chỉ dùng trên máy chủ. Nhấn **Ctrl+C** trong Terminal để dừng máy chủ sau khi chơi.
