@@ -73,7 +73,11 @@ export function settle(r,now){
 
 function reopen(room,now){
   room.players=room.players.filter(p=>p.active)
-  for(const p of room.players)Object.assign(p,{vote:false,back:false,frame:null,contacts:null,d:0})
+  for(const p of room.players){
+    p.car=p.nextCar??p.car
+    delete p.nextCar
+    Object.assign(p,{vote:false,back:false,frame:null,contacts:null,d:0})
+  }
   room.start=0
   room.expires=now+900000
   resetTiming(room)
@@ -109,7 +113,8 @@ export class RaceRooms{
   handle(msg,now=Date.now()){
     this.prune(now)
     const {op,code,key,car,setup,round}=msg||{}
-    if(!validCode(code)||!validKey(key)||!['create','join','sync','start','again','lobby','leave'].includes(op))return {error:'request'}
+    if(!validCode(code)||!validKey(key)||!['create','join','sync','car','start','again','lobby','leave'].includes(op))return {error:'request'}
+    if(op==='car'&&!validCar(car))return {error:'request'}
     const closed={error:'closed'}
     let r=this.rooms.get(code)
     if(op==='create'&&r&&r.players[0].key!==key)return {error:'taken'}
@@ -147,6 +152,12 @@ export class RaceRooms{
     const me=players[seat]
     if(me.back&&!players[0].active)return closed
     me.seen=now
+    // Only change the caller's seat in this round's lobby. Keep the last
+    // race's car list intact for drivers who are still viewing the results.
+    if(op==='car'&&round===r.round){
+      if(!r.start)me.car=car
+      else if(me.back)me.nextCar=car
+    }
     if(!r.start){
       if(joined&&players.length===r.setup.capacity||op==='start'&&seat===0&&players.length>=2&&
         (round===r.round||round==null&&r.round===0))begin(r,now)
@@ -169,7 +180,7 @@ export class RaceRooms{
     seat=roster.indexOf(me)
     const reviewing=remaining.some(p=>p.back)?remaining.filter(p=>!p.back).length:0
     const start=me.back?0:r.start
-    const row={now,seat,setup:{...r.setup},cars:roster.map(p=>p.car),names:roster.map(p=>p.name),
+    const row={now,seat,setup:{...r.setup},cars:roster.map(p=>start?p.car:p.nextCar??p.car),names:roster.map(p=>p.name),
       start,round:r.round,expires:r.expires,active:roster.map(p=>p.active),reviewing,
       result:start?r.result:null,order:start?r.order:null,votes:roster.map(p=>p.vote),
       closed:!!r.start&&!players[0].active&&remaining.length===1}

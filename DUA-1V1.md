@@ -54,7 +54,9 @@ Bản LAN hiển thị người chơi cùng máy chủ. Trên bản web, hãy m�
 
 ## Phòng đua từ 2 đến 8 người
 
-Mọi người mở cùng phiên bản game và chọn **Đua cùng bạn** ở màn hình chính. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng rồi chọn **Race friends**. Chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
+Mọi người mở cùng phiên bản game và chọn **Đua cùng bạn** ở màn hình chính. Nếu đang lái tự do, nhấn **Esc** hoặc nút tạm dừng rồi chọn **Race friends**. Bạn có thể chọn xe ở **My vehicle** trước khi tạo phòng hoặc nhập mã.
+
+**Đổi xe trong phòng chờ** — Chủ phòng và khách đều có thể bấm **Đổi xe**, chọn tab và mẫu xe trong Garage, rồi bấm **Về phòng** hoặc nhấn **Esc**. Mọi người sẽ thấy xe mới trong danh sách. Bạn vẫn giữ chỗ và mã phòng. Khi bắt đầu đếm ngược, game khóa xe đã được phòng xác nhận. Sau cuộc đua, bạn có thể đổi xe tiếp ngay khi quay lại phòng, kể cả khi người khác còn xem kết quả.
 
 1. Chủ phòng đặt **Room size** từ 2 đến 8 người, tính cả chủ phòng. Mặc định là 8. Chủ phòng có thể gửi lời mời cho 7 người cùng lúc. Mục **Track** có 6 chặng từ 3 đến 5,2 km, mặc định là Costa d’Oro dài 3 km.
 2. Chọn **Create room** rồi **Copy code** để gửi mã 6 chữ số cho bạn bè. Mọi người nhập hoặc dán mã vào **Join with code** để vào phòng. Bạn cũng có thể gửi **Copy invite link** hoặc cho bạn bè quét QR rồi chọn **Join race**.

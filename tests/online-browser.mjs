@@ -86,6 +86,16 @@ async function splitRace() {
   console.log('Split-screen waiting, podium and return passed')
 }
 
+async function changeRoomCar(page,tab,id) {
+  const code = await page.locator('#roomNumber').inputValue()
+  await page.locator('[data-action="match-garage"]').click()
+  await page.locator('[data-action="tab-'+tab+'"]').click()
+  await page.locator('[data-action="car-'+id+'"]').click()
+  await page.waitForFunction(id => !app.menu.busy && state.carId===id && app.friends.link.cars[app.friends.link.seat]===id,id)
+  await page.locator('[data-action="back"]').filter({hasText:'Về phòng'}).click()
+  assert.equal(await page.locator('#roomNumber').inputValue(),code)
+}
+
 async function onlineRace() {
   const host = await driver('Chủ phòng',1280,800)
   const guest = await driver('Tay đua 2',390,844)
@@ -123,9 +133,17 @@ async function onlineRace() {
   await host.locator('[data-action="match-online-back"]').click()
   assert.equal(await guest.locator('#roomNumber').inputValue(),await host.locator('#roomNumber').inputValue())
   await host.locator('[data-action="match-start"]').waitFor()
+  await changeRoomCar(guest,2,14)
+  await host.waitForFunction(() => app.friends.link.cars[1]===14)
+  await changeRoomCar(host,1,1)
+  await guest.waitForFunction(() => app.friends.link.cars[0]===1)
+  console.log('Guest and host changed vehicles in the same room')
+  await screenshot(guest,'room-phone')
   await screenshot(host,'room')
   await host.locator('[data-action="match-start"]').click()
   for (const page of [host,guest]) await page.waitForFunction(() => window.app.friends.link?.start && window.app.state.pair?.match)
+  assert.equal(await host.evaluate(() => state.carId),1)
+  assert.equal(await guest.evaluate(() => state.carId),14)
   console.log('Two drivers joined the same room and started')
   const code = await host.evaluate(() => app.friends.link.code)
   async function crossLine(page) {
@@ -155,13 +173,16 @@ async function onlineRace() {
   await guest.locator('[data-action="match-lobby"]').click()
   await guest.locator('#roomNumber').waitFor()
   assert.equal(await guest.locator('#roomNumber').inputValue(),code)
+  await changeRoomCar(guest,1,0)
   await host.locator('.scoreBoard').waitFor()
+  assert.equal(await host.evaluate(() => app.friends.link.cars[1]),14)
   await host.locator('[data-action="match-lobby"]').click()
   await host.locator('[data-action="match-start"]').waitFor()
   assert.equal(await host.locator('#roomNumber').inputValue(),code)
   await host.locator('[data-action="match-start"]').click()
   for (const page of [host,guest]) {
     await page.waitForFunction(() => app.friends.link?.round === 2 && state.pair?.match && !state.finished)
+    assert.deepEqual(await page.evaluate(() => app.friends.link.cars),[1,0])
     assert.equal(await page.locator('.finishWait').count(),0)
   }
   console.log('Wait, ranking, cups, lobby and second round passed')
